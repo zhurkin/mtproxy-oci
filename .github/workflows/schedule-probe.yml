@@ -1,0 +1,22 @@
+name: Schedule Probe
+
+on:
+  schedule:
+    - cron: '41 * * * *'
+
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+
+    steps:
+      - name: Report trigger
+        run: |
+          echo "Event: ${GITHUB_EVENT_NAME}"
+          echo "Commit: ${GITHUB_SHA}"
+          date -u
+          echo "PASS: Schedule probe"
