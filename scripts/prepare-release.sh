@@ -93,6 +93,9 @@ cp versions.json \
 cp mtproxy/Dockerfile \
     "$TMP_DIR/source/mtproxy-oci/mtproxy/Dockerfile"
 
+python3 scripts/audit-runtime-licenses.py "$CID" \
+    artifacts/security/runtime-packages.lock artifacts/build-info/runtime-licenses
+
 cp -a artifacts/build-info \
     "$TMP_DIR/source/build-info"
 cp artifacts/build.fingerprint artifacts/build-inputs.sha256 \
@@ -109,6 +112,10 @@ for LOCK in locks/mtproxy/source-reference.lock locks/mtproxy/published/sources.
 done
 python3 scripts/source-lock.py artifacts/security/debian-sources.tsv \
     "$OUTPUT/sources.lock" "${SOURCE_ARGS[@]}"
+python3 scripts/authenticate-source-lock.py "$OUTPUT/sources.lock" \
+    --build-image "${IMAGE%:*}:build-env" \
+    --report artifacts/build-info/source-authentication.json "${SOURCE_ARGS[@]}"
+cp artifacts/build-info/source-authentication.json "$TMP_DIR/source/build-info/"
 python3 scripts/fetch-sources.py "$OUTPUT/sources.lock" --check-only
 cp artifacts/security/debian-sources.tsv "$TMP_DIR/source/debian-sources.tsv"
 cp "$OUTPUT/sources.lock" "$TMP_DIR/source/sources.lock"

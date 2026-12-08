@@ -56,6 +56,8 @@ sha256sum \
     scripts/scan-image.sh \
     scripts/security-report.py \
     scripts/source-lock.py \
+    scripts/authenticate-source-lock.py \
+    scripts/audit-runtime-licenses.py \
     scripts/fetch-sources.py \
     scripts/prepare-release.sh \
     scripts/verify-release-assets.sh \
