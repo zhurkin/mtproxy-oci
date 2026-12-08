@@ -1,61 +1,273 @@
 {
-  "schema_version": 1,
-  "dependency_source_set": {
-    "tag": "sources-014d81f86ddcc842bc01b68c32e743c2f69e9e339909f7f80d04aabf22fafed2",
-    "url": "https://github.com/zhurkin/mtproxy-oci/releases/download/sources-014d81f86ddcc842bc01b68c32e743c2f69e9e339909f7f80d04aabf22fafed2/debian-sources.tar.gz",
-    "inventory_sha256": "014d81f86ddcc842bc01b68c32e743c2f69e9e339909f7f80d04aabf22fafed2",
-    "archive_sha256": "365f49bf898b6fe82368851f5d65aff6b2d3c0b4d2e960215ead47819527e0e3"
-  },
   "debian": [
     {
+      "files": [
+        {
+          "name": "base-files_13.8+deb13u8.dsc",
+          "sha1": "218e9b0cc9820cf735720c4ffee0c73fa701d7da",
+          "sha256": "034d399f488ceb536a407fd1138eb6b564ec709be4c19f636ff9166bb7295472",
+          "size": 1247,
+          "url": "https://snapshot.debian.org/file/218e9b0cc9820cf735720c4ffee0c73fa701d7da"
+        },
+        {
+          "name": "base-files_13.8+deb13u8.tar.xz",
+          "sha1": "253a5d816c7883091302b8ceb389ca706a5c739b",
+          "sha256": "a86beb649384499dfa575d52dca5cc8418a51b60b4ea081dd00a68c1abd792c2",
+          "size": 83524,
+          "url": "https://snapshot.debian.org/file/253a5d816c7883091302b8ceb389ca706a5c739b"
+        }
+      ],
       "name": "base-files",
-      "version": "13.8+deb13u8",
-      "upstream": "https://snapshot.debian.org/package/base-files/13.8%2Bdeb13u8/"
+      "upstream": "https://snapshot.debian.org/package/base-files/13.8%2Bdeb13u8/",
+      "version": "13.8+deb13u8"
     },
     {
+      "files": [
+        {
+          "name": "ca-certificates_20250419+deb13u1.dsc",
+          "sha1": "44effdeab045b9b4749c3e21df2308a2ef7587ee",
+          "sha256": "347487e99c0b9f09150c8d78ad03e3552545c3904d5e0d7f731ef2ef79d484d4",
+          "size": 1924,
+          "url": "https://snapshot.debian.org/file/44effdeab045b9b4749c3e21df2308a2ef7587ee"
+        },
+        {
+          "name": "ca-certificates_20250419+deb13u1.tar.xz",
+          "sha1": "9cb42f4ec253537eabfaafcd81dfdb7264810b0f",
+          "sha256": "1b2e3d0b90cfc62ac8033d64e18ea4649fbb2a01c937c9ac9d36e762da6b9446",
+          "size": 277284,
+          "url": "https://snapshot.debian.org/file/9cb42f4ec253537eabfaafcd81dfdb7264810b0f"
+        }
+      ],
       "name": "ca-certificates",
-      "version": "20250419+deb13u1",
-      "upstream": "https://snapshot.debian.org/package/ca-certificates/20250419%2Bdeb13u1/"
+      "upstream": "https://snapshot.debian.org/package/ca-certificates/20250419%2Bdeb13u1/",
+      "version": "20250419+deb13u1"
     },
     {
+      "files": [
+        {
+          "name": "gcc-14_14.2.0-19.debian.tar.xz",
+          "sha1": "47c1fc8b2b6a5643058a6d903ba5734cae7c03b7",
+          "sha256": "31cbab4bafa48aa1c540497bd8098cbcf98e673778f927651ed944709f687781",
+          "size": 2577016,
+          "url": "https://snapshot.debian.org/file/47c1fc8b2b6a5643058a6d903ba5734cae7c03b7"
+        },
+        {
+          "name": "gcc-14_14.2.0-19.dsc",
+          "sha1": "065b6e84c53e405389c312739057e1a42e41b44c",
+          "sha256": "7db1e202cce66617e9134a662c877a3a773de5b612fd52179815877e0ecfb847",
+          "size": 47347,
+          "url": "https://snapshot.debian.org/file/065b6e84c53e405389c312739057e1a42e41b44c"
+        },
+        {
+          "name": "gcc-14_14.2.0.orig.tar.gz",
+          "sha1": "40f4fae7a993865facd67321c28b95ef19aa7ab1",
+          "sha256": "e162a5ef3f0077ecae598c6556908d2ab80841532df3398072a96a6df6e6aa29",
+          "size": 94299633,
+          "url": "https://snapshot.debian.org/file/40f4fae7a993865facd67321c28b95ef19aa7ab1"
+        }
+      ],
       "name": "gcc-14",
-      "version": "14.2.0-19",
-      "upstream": "https://snapshot.debian.org/package/gcc-14/14.2.0-19/"
+      "upstream": "https://snapshot.debian.org/package/gcc-14/14.2.0-19/",
+      "version": "14.2.0-19"
     },
     {
+      "files": [
+        {
+          "name": "glibc_2.41-12+deb13u6.debian.tar.xz",
+          "sha1": "0bc4720b33c8edb9e65023a2805bc31f3a0a229b",
+          "sha256": "04dbed3792de0b90cef921e4c52720f62b1706703943dc3883d8249ecc2bf1e0",
+          "size": 538464,
+          "url": "https://snapshot.debian.org/file/0bc4720b33c8edb9e65023a2805bc31f3a0a229b"
+        },
+        {
+          "name": "glibc_2.41-12+deb13u6.dsc",
+          "sha1": "9bae0830cb14b92e7fd1003ffd67caaa9ae68f3c",
+          "sha256": "9d517f8d3de5e02723cae4a72cecb6716c12124650a1a5b64512cea6b5193bb3",
+          "size": 7576,
+          "url": "https://snapshot.debian.org/file/9bae0830cb14b92e7fd1003ffd67caaa9ae68f3c"
+        },
+        {
+          "name": "glibc_2.41.orig.tar.xz",
+          "sha1": "ecf54de179ba3fb468949af843c8270979e53cc8",
+          "sha256": "f24aa441021121a79266f0d75242706cab8843a47901fefe74527491807f1998",
+          "size": 20323540,
+          "url": "https://snapshot.debian.org/file/ecf54de179ba3fb468949af843c8270979e53cc8"
+        }
+      ],
       "name": "glibc",
-      "version": "2.41-12+deb13u5",
-      "upstream": "https://snapshot.debian.org/package/glibc/2.41-12%2Bdeb13u5/"
+      "upstream": "https://snapshot.debian.org/package/glibc/2.41-12%2Bdeb13u6/",
+      "version": "2.41-12+deb13u6"
     },
     {
+      "files": [
+        {
+          "name": "libzstd_1.5.7+dfsg-1+deb13u1.debian.tar.xz",
+          "sha1": "33b7d4fe8fd6451dc92602718f226815366e124b",
+          "sha256": "adc44c628b74a7a4eff4fbed4681e8fdc8ffe8e4bc31aa9ea6a41a07a2281d23",
+          "size": 24276,
+          "url": "https://snapshot.debian.org/file/33b7d4fe8fd6451dc92602718f226815366e124b"
+        },
+        {
+          "name": "libzstd_1.5.7+dfsg-1+deb13u1.dsc",
+          "sha1": "f34054b29340de274f14e86dc006a68706de08d0",
+          "sha256": "32f2d49685864a4f03f639ac59cfd19674b650e1f2b007705b01342cb0fd5cc3",
+          "size": 2403,
+          "url": "https://snapshot.debian.org/file/f34054b29340de274f14e86dc006a68706de08d0"
+        },
+        {
+          "name": "libzstd_1.5.7+dfsg.orig.tar.xz",
+          "sha1": "232037627d9d8bd80033e4316bdb62f737c9968f",
+          "sha256": "0c092ef267edce57ba7f3f2645c861f72eaf5e76273c6c3632869423464b90a5",
+          "size": 1834780,
+          "url": "https://snapshot.debian.org/file/232037627d9d8bd80033e4316bdb62f737c9968f"
+        }
+      ],
       "name": "libzstd",
-      "version": "1.5.7+dfsg-1+deb13u1",
-      "upstream": "https://snapshot.debian.org/package/libzstd/1.5.7%2Bdfsg-1%2Bdeb13u1/"
+      "upstream": "https://snapshot.debian.org/package/libzstd/1.5.7%2Bdfsg-1%2Bdeb13u1/",
+      "version": "1.5.7+dfsg-1+deb13u1"
     },
     {
+      "files": [
+        {
+          "name": "media-types_13.0.0.dsc",
+          "sha1": "fc114491f55ef1f7dbfc35f82d6369a105bb9e4a",
+          "sha256": "a664c287e8d358da16bae998374c546cf0eaf3e0416f7059a56818eefe018546",
+          "size": 1647,
+          "url": "https://snapshot.debian.org/file/fc114491f55ef1f7dbfc35f82d6369a105bb9e4a"
+        },
+        {
+          "name": "media-types_13.0.0.tar.xz",
+          "sha1": "2439f40ce263e8e1259911dd02bbca0787d4f83e",
+          "sha256": "bcd40584a3e092fd33e45f324e10652a400fea3b0e206d286d1c2d6414d763e7",
+          "size": 62960,
+          "url": "https://snapshot.debian.org/file/2439f40ce263e8e1259911dd02bbca0787d4f83e"
+        }
+      ],
       "name": "media-types",
-      "version": "13.0.0",
-      "upstream": "https://snapshot.debian.org/package/media-types/13.0.0/"
+      "upstream": "https://snapshot.debian.org/package/media-types/13.0.0/",
+      "version": "13.0.0"
     },
     {
+      "files": [
+        {
+          "name": "netbase_6.5.dsc",
+          "sha1": "9fbe719ac17e35471b0080d3e062caaf7c9eec7a",
+          "sha256": "e8691899f57c06fcc383b0f2214b662137df539227d9d7811dc8223f32ebe4c7",
+          "size": 899,
+          "url": "https://snapshot.debian.org/file/9fbe719ac17e35471b0080d3e062caaf7c9eec7a"
+        },
+        {
+          "name": "netbase_6.5.tar.xz",
+          "sha1": "612d7dca9318a34aaaa70aaa140775d61aec9f82",
+          "sha256": "9116047aebbaa1698934052d01c6e09b4c3aed643e93df63d2ddcbec243c26d1",
+          "size": 32544,
+          "url": "https://snapshot.debian.org/file/612d7dca9318a34aaaa70aaa140775d61aec9f82"
+        }
+      ],
       "name": "netbase",
-      "version": "6.5",
-      "upstream": "https://snapshot.debian.org/package/netbase/6.5/"
+      "upstream": "https://snapshot.debian.org/package/netbase/6.5/",
+      "version": "6.5"
     },
     {
+      "files": [
+        {
+          "name": "openssl_3.5.10-1~deb13u1.debian.tar.xz",
+          "sha1": "e2bbdb47732bc38c49a703a79a0087e14091ac93",
+          "sha256": "f7070b93df6b523fedf2c54e1e4e9d7081e01d9bc1d34f8a305ba82390648d50",
+          "size": 55316,
+          "url": "https://snapshot.debian.org/file/e2bbdb47732bc38c49a703a79a0087e14091ac93"
+        },
+        {
+          "name": "openssl_3.5.10-1~deb13u1.dsc",
+          "sha1": "085381bd71e5f42f49c3e7c32b6d8cdb0958ab93",
+          "sha256": "6f27da43277909bd1552ee6b8e3b004d42d49f3482366fb5a87338f354771b8f",
+          "size": 2717,
+          "url": "https://snapshot.debian.org/file/085381bd71e5f42f49c3e7c32b6d8cdb0958ab93"
+        },
+        {
+          "name": "openssl_3.5.10.orig.tar.gz",
+          "sha1": "ac76a8328b88684130bd89ade4ae30e2627fe0ab",
+          "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+          "size": 53337293,
+          "url": "https://snapshot.debian.org/file/ac76a8328b88684130bd89ade4ae30e2627fe0ab"
+        },
+        {
+          "name": "openssl_3.5.10.orig.tar.gz.asc",
+          "sha1": "4fec328bb9c02833d9085c4b3969101523cf7868",
+          "sha256": "4e5d2a47208b18db1859b1c612bdb09b57a53c2941b643ace215081a0582798d",
+          "size": 931,
+          "url": "https://snapshot.debian.org/file/4fec328bb9c02833d9085c4b3969101523cf7868"
+        }
+      ],
       "name": "openssl",
-      "version": "3.5.10-1~deb13u1",
-      "upstream": "https://snapshot.debian.org/package/openssl/3.5.10-1~deb13u1/"
+      "upstream": "https://snapshot.debian.org/package/openssl/3.5.10-1~deb13u1/",
+      "version": "3.5.10-1~deb13u1"
     },
     {
+      "files": [
+        {
+          "name": "tzdata_2026f-0+deb13u1.debian.tar.xz",
+          "sha1": "0d0a54d527c3dbf9b11ac02badbc445cdc10239f",
+          "sha256": "1e591c778ef71dc461cdc3d16841edb48872c536cd04a27bf2ad86187126388c",
+          "size": 128876,
+          "url": "https://snapshot.debian.org/file/0d0a54d527c3dbf9b11ac02badbc445cdc10239f"
+        },
+        {
+          "name": "tzdata_2026f-0+deb13u1.dsc",
+          "sha1": "97c9e345a2c4c28dc15f6a4449082efdc6e1209f",
+          "sha256": "5b054ca653d94f5c26e8485f002915cff2e542bd5be473b224708ae301c2f9df",
+          "size": 2466,
+          "url": "https://snapshot.debian.org/file/97c9e345a2c4c28dc15f6a4449082efdc6e1209f"
+        },
+        {
+          "name": "tzdata_2026f.orig.tar.gz",
+          "sha1": "18ef1f36d1704f1613b31b56eeada48e16c9a3e7",
+          "sha256": "01b4a91cec5167ed48c11e8ab78f2048cead78ce94b0cafcad0ae8c5a3044d3d",
+          "size": 483310,
+          "url": "https://snapshot.debian.org/file/18ef1f36d1704f1613b31b56eeada48e16c9a3e7"
+        },
+        {
+          "name": "tzdata_2026f.orig.tar.gz.asc",
+          "sha1": "a3c920bd1fec58a6071ae932df5ecbd02bbb35cf",
+          "sha256": "21d673c017910cf47e392e2e8e23a855ed22456da16a9a26ae714bd1e723255d",
+          "size": 833,
+          "url": "https://snapshot.debian.org/file/a3c920bd1fec58a6071ae932df5ecbd02bbb35cf"
+        }
+      ],
       "name": "tzdata",
-      "version": "2026f-0+deb13u1",
-      "upstream": "https://snapshot.debian.org/package/tzdata/2026f-0%2Bdeb13u1/"
+      "upstream": "https://snapshot.debian.org/package/tzdata/2026f-0%2Bdeb13u1/",
+      "version": "2026f-0+deb13u1"
     },
     {
+      "files": [
+        {
+          "name": "zlib_1.3.dfsg+really1.3.1-1+deb13u1.debian.tar.xz",
+          "sha1": "64f0e544f965d01678d0183559d4ae0a7a8d99ec",
+          "sha256": "4e99de80447700cf16ecf8ed3e77fabb39f085a5fffc66713466ccf07397cc04",
+          "size": 17836,
+          "url": "https://snapshot.debian.org/file/64f0e544f965d01678d0183559d4ae0a7a8d99ec"
+        },
+        {
+          "name": "zlib_1.3.dfsg+really1.3.1-1+deb13u1.dsc",
+          "sha1": "9fc34f82c50cc1042f5cad4a9a3656014d13c967",
+          "sha256": "7954224611bd043d62c094abf81cefcf9d97276479fc495767fcbc92cc6552f2",
+          "size": 3271,
+          "url": "https://snapshot.debian.org/file/9fc34f82c50cc1042f5cad4a9a3656014d13c967"
+        },
+        {
+          "name": "zlib_1.3.dfsg+really1.3.1.orig.tar.gz",
+          "sha1": "3b19b81105d3436095134a648c521b678905eaac",
+          "sha256": "60dd315c07f616887caa029408308a018ace66e3d142726a97db164b3b8f69fb",
+          "size": 1325737,
+          "url": "https://snapshot.debian.org/file/3b19b81105d3436095134a648c521b678905eaac"
+        }
+      ],
       "name": "zlib",
-      "version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
-      "upstream": "https://snapshot.debian.org/package/zlib/1%3A1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1/"
+      "upstream": "https://snapshot.debian.org/package/zlib/1%3A1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1/",
+      "version": "1:1.3.dfsg+really1.3.1-1+deb13u1"
     }
-  ]
+  ],
+  "schema_version": 2,
+  "source_provider": "Debian Snapshot",
+  "verification": "snapshot-metadata-and-dsc"
 }

@@ -42,10 +42,10 @@ libblkid1:amd64	2.41.5-0+deb13u1	amd64
 libbrotli1:amd64	1.1.0-2+deb13u1	amd64
 libbsd0:amd64	0.12.2-2	amd64
 libbz2-1.0:amd64	1.0.8-6	amd64
-libc-bin	2.41-12+deb13u5	amd64
-libc-dev-bin	2.41-12+deb13u5	amd64
-libc6-dev:amd64	2.41-12+deb13u5	amd64
-libc6:amd64	2.41-12+deb13u5	amd64
+libc-bin	2.41-12+deb13u6	amd64
+libc-dev-bin	2.41-12+deb13u6	amd64
+libc6-dev:amd64	2.41-12+deb13u6	amd64
+libc6:amd64	2.41-12+deb13u6	amd64
 libcap-ng0:amd64	0.8.5-4+b1	amd64
 libcap2:amd64	1:2.75-10+deb13u1+b3	amd64
 libcc1-0:amd64	14.2.0-19	amd64

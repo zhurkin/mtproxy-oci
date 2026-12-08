@@ -1,8 +1,8 @@
 {
-  "image_id": "sha256:b9a72ba5f883ef6e6486aef946b10d929b68f0cf97d8ca73ff27a5f98d854f31",
-  "run_id": "48100874313",
+  "image_id": "sha256:0f0dbd5a879970f367f525abaf93d99265c31489f9d41bbc453d9308f695a26e",
+  "run_id": "48124115809",
   "binary_bytes": 8037800,
-  "image_bytes": 10561455,
+  "image_bytes": 10704794,
   "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
   "build_debian_version": "13.8",
   "runtime_os": "debian 13.8"

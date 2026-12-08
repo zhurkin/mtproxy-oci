@@ -16,13 +16,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "Calling the wide scanf family of functions (swscanf, fwscanf, wscanf, vswscanf, vfwscanf and vwscanf) with a %s or %[ conversion without the 'l' length modifier in the GNU C Library version 2.2 to version 2.44 writes an extra null byte one past the end of the destination array when the converted multibyte string and its terminating null byte exactly fill that array.\n\nThese conversions store each wide input character into the caller's char array as a multibyte sequence.  The conversion ends with the sequence that returns to the initial shift state, which also stores the terminating null byte, and the functions then append a second null byte.  A destination sized for the converted string and one terminator, as the C standard requires the caller to provide, is therefore written one byte past its end.  The out-of-bounds byte is always a null byte, which may corrupt adjacent data or crash the process.  An attacker who supplies the input can trigger the overflow with a string whose converted length exactly fills the destination.\n\nThe narrow scanf functions, the %ls and %l[ conversions into a wchar_t array, and the 'a' and 'm' allocation modifiers are not affected, and storing a wide scanf conversion into a narrow char array is uncommon.  This issue affects all architectures and ABIs supported by the GNU C Library.",
-      "Fingerprint": "sha256:6c3ee3b1cdb18eceddcb4aeb5483d19157f201668870525f5a0af2e32c3de4c7",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:0f5048e7fb6b246a88b499e53e46c2d07642a5f325a697a49368ae01fc40c6d1",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-11-17T15:17:31.913Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-115819",
@@ -42,7 +42,7 @@
         "ubuntu": 2
       },
       "VulnerabilityID": "CVE-2026-115819",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -61,13 +61,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "Converting crafted CP949 input to UTF-8 character encoding and ignoring invalid characters, in the GNU C Library version 2.1 or later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the CP949 decoder encounters an invalid input byte sequence like '\\xa2\\xe8' it ends up advancing the pointer tracking the read buffer position twice.  If //IGNORE is set on the destination encoding and this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the target iconv function needs to set //IGNORE on the destination of the conversion and the input and encoding needs to be attacker controlled.",
-      "Fingerprint": "sha256:6bf4c3240e446a998ce540092193c0ae4158882d5d2224a6c0263287e28f62f8",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:778feb19ff7afcd2d1802eed416d475584c0e9d755433e2905c53bc27cb5e8b4",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-12-03T22:17:28.08Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121757",
@@ -88,7 +88,7 @@
         "ubuntu": 2
       },
       "VulnerabilityID": "CVE-2026-121757",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -107,13 +107,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "Converting crafted ISO-2022-CN-EXT input in the GNU C Library version 2.2 through 2.44 may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the ISO-2022-CN-EXT decoder encounters an invalid input byte sequence like '\\x0e' it ends up advancing the pointer tracking the read buffer position twice.  If this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the input and encoding needs to be attacker controlled.",
-      "Fingerprint": "sha256:1995320525a043a9ffca31761ad99454ef2d226a6b2b3569efd38fead791cba0",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:85651e0725a608784d4e5e8a4b969fa9964e048f00fb2d691cbc5b828808cb61",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-11-24T15:17:15.527Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121758",
@@ -135,7 +135,7 @@
         "ubuntu": 2
       },
       "VulnerabilityID": "CVE-2026-121758",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -148,13 +148,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
-      "Fingerprint": "sha256:04e734404ae3f794aebcc5a4ea9a1f860dc3a1d9da18b9efe6772fced2e140ca",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:bac55b404d5ce78edfbd16426d38a967c7c4feb139a6653d557569a602a90d45",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-12-03T22:17:28.257Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124024",
@@ -173,7 +173,7 @@
         "ubuntu": 2
       },
       "VulnerabilityID": "CVE-2026-124024",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -192,13 +192,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "The gettext family of functions in the GNU C Library version 2.0 and later accept LANGUAGE environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANGUAGE in the environment of a program that uses gettext can make it load a message catalog (.mo file) from an arbitrary location in the file system.  A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.\n\nThe fix for CVE-2014-0475 rejects \"..\" path components in locale names passed to setlocale or taken from the LC_ALL, LC_* and LANG environment variables.  gettext reads LANGUAGE directly and appends each colon-separated entry to the message catalog directory, so that fix did not cover LANGUAGE.\n\nLANGUAGE is only used when the LC_MESSAGES locale is not \"C\", \"C.<encoding>\" or \"POSIX\", so the attacker must also be able to select another installed locale, for example through LANG or LC_ALL.  Exploitation also requires that the attacker can place the crafted file in a location readable by the target program, and that the environment crosses a trust boundary without the program running as AT_SECURE.  An example is an SSH server that accepts LANGUAGE and LANG from clients through the AcceptEnv directive and restricts an account to a forced command; the attacker may use this to escape the restriction.",
-      "Fingerprint": "sha256:4f7f376a3cefe54a19cd9d7472e1ed789c8dbadfe2bb743cf938c989ccb857ff",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:9c4aa5e91173654d95c41c8472d8809f1702d5a9c0b81a2411f013846d96add5",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-10-31T04:18:21.89Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84243",
@@ -222,7 +222,7 @@
         "ubuntu": 2
       },
       "VulnerabilityID": "CVE-2026-84243",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -245,13 +245,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "The glob implementation in the GNU C Library (aka glibc or libc6) allows remote authenticated users to cause a denial of service (CPU and memory consumption) via crafted glob expressions that do not match any pathnames, as demonstrated by glob expressions in STAT commands to an FTP daemon, a different vulnerability than CVE-2010-2632.",
-      "Fingerprint": "sha256:6bb44958cb4d082dafe18255b59a896dbda71c0e383ea096f21aa711155da60f",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:38fe0c272dc51bf2826417762b540fd424ca342b16f0ed9ee3ebca3fb3dfb6eb",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-04-29T01:13:23.04Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2010-4756",
@@ -277,7 +277,7 @@
         "redhat": 1
       },
       "VulnerabilityID": "CVE-2010-4756",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -306,13 +306,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(\\227|)(\\\\1\\\\1|t1|\\\\\\2537)+' in grep.",
-      "Fingerprint": "sha256:cc5504fc1e557cf8f6ca380b7fcf33cc8940bc325089f7ec4098554d4b487ae0",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:4e990719209f749a20e51c94185c7b405b1c3d9fbb84526a6277bdc7238382d3",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-06-17T01:53:29.553Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2018-20796",
@@ -339,7 +339,7 @@
         "redhat": 2
       },
       "VulnerabilityID": "CVE-2018-20796",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -360,13 +360,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass stack guard protection. The component is: nptl. The attack vector is: Exploit stack buffer overflow vulnerability and use this bypass vulnerability to bypass stack guard. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
-      "Fingerprint": "sha256:f1f8294181f9b35fcb15a111ceb1065f02aa4baf27512d624f3d68e1e1a18057",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:3cb7065e574cee5d74aee48489358c154a3bc134ed1e2c68fbffe5a0155952c3",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-10-14T09:17:15.327Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010022",
@@ -390,7 +390,7 @@
         "nvd": 4
       },
       "VulnerabilityID": "CVE-2019-1010022",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -412,13 +412,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "GNU Libc current is affected by: Re-mapping current loaded library with malicious ELF file. The impact is: In worst case attacker may evaluate privileges. The component is: libld. The attack vector is: Attacker sends 2 ELF files to victim and asks to run ldd on it. ldd execute code. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
-      "Fingerprint": "sha256:f4a4df61f9695c47d400c30fab2bdf1dd44d6ef467eb1d9ed5b2e2d64128c03d",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:1e59832b0b2de7749bcf00aaf59aa153934cbe465e1a5eef2ca4f83ddb5871aa",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-10-14T09:17:15.5Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010023",
@@ -444,7 +444,7 @@
         "redhat": 1
       },
       "VulnerabilityID": "CVE-2019-1010023",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -469,13 +469,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may bypass ASLR using cache of thread stack and heap. The component is: glibc. NOTE: Upstream comments indicate \"this is being treated as a non-security bug and no real threat.",
-      "Fingerprint": "sha256:ec36aa981b8ce28e0f790cc967f95d2ae0acc1401b311f3d33cbd317d01e98bb",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:bd83099f6224e08ae80ed81d9cfac18243cb432197104b1b88bf8f0533bdfeda",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-10-14T09:17:15.72Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010024",
@@ -502,7 +502,7 @@
         "redhat": 2
       },
       "VulnerabilityID": "CVE-2019-1010024",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -527,13 +527,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "GNU Libc current is affected by: Mitigation bypass. The impact is: Attacker may guess the heap addresses of pthread_created thread. The component is: glibc. NOTE: the vendor's position is \"ASLR bypass itself is not a vulnerability.",
-      "Fingerprint": "sha256:77817df7b64ac15c329629327a98f364003cf65deb08cbd4d53c1042cc850e67",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:60835a7c6e1b7b4dbf2796778989978073b889f5d747d619115d731b87e9950b",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-10-14T09:17:15.88Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-1010025",
@@ -559,7 +559,7 @@
         "redhat": 1
       },
       "VulnerabilityID": "CVE-2019-1010025",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -584,13 +584,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "In the GNU C Library (aka glibc or libc6) through 2.29, check_dst_limits_calc_pos_1 in posix/regexec.c has Uncontrolled Recursion, as demonstrated by '(|)(\\\\1\\\\1)*' in grep, a different issue than CVE-2018-20796. NOTE: the software maintainer disputes that this is a vulnerability because the behavior occurs only with a crafted pattern",
-      "Fingerprint": "sha256:4306b3f4c22bf3598c26eaedc96937263ae23aadb86b58e8e32eae6b8e5e039c",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:99f671bb8f73e0ea63028a043a12e3ac2da05dfbc69185bc3e4a925cdab261e0",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-06-17T02:43:19.643Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2019-9192",
@@ -613,7 +613,7 @@
         "redhat": 1
       },
       "VulnerabilityID": "CVE-2019-9192",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -632,13 +632,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 to version 2.44 may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  The re_dfa_add_node (the NFA node table) and build_range_exp (bracket ranges) grow several arrays with consecutive realloc calls and store the new pointers only after all of them succeed.  When a later call fails, the pattern buffer keeps pointers to blocks that were already freed, and the error cleanup frees them again.  In regexec, the back-reference cache (match_ctx_add_entry) frees its array when a realloc fails but keeps the pointer, which is freed again on the error path.\n\nAn attacker does not need to supply a crafted regular expression: patterns large enough to grow these arrays are common.  The failure has to hit a specific allocation, though, so the issue can only be reached when the system is already under memory pressure.  An attacker who supplies the pattern or the subject string has little control over which allocation fails, so the expected impact is a crash of the process.  This issue affects all architectures and ABIs supported by the GNU C Library.",
-      "Fingerprint": "sha256:1fdebf381e5b2d72ecf7c14feb8f3540f58831d1c10b0de9b87012d1a45fb42a",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:6328ed35b549a6de11b62dd49a97cf1b3024340c9ee099b81496b4da71fa7548",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-11-17T15:17:27.667Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-100290",
@@ -659,7 +659,7 @@
         "ubuntu": 2
       },
       "VulnerabilityID": "CVE-2026-100290",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -678,13 +678,13 @@
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
       "Description": "The glob functions in the GNU C Library versions 2.44 and earlier may free the same heap block twice when a memory allocation fails while glob prepends the directory name to the names it matched.  The names already rewritten are freed, but their pointers stay in the result vector, and the error path frees them again with globfree.\n\nThe allocation must fail after at least one name has been rewritten, so the issue can only be reached when the process is already close to its memory limit, for example under an address space limit (RLIMIT_AS) or on a 32-bit system.  The attacker needs control to make the result large enough to make the program or service run out of memory, either by controlling the glob pattern and having knowledge of the filesystem layout or through other means.  This issue affects all architectures and ABIs supported by the GNU C Library.",
-      "Fingerprint": "sha256:91ee1c69063f17527a14967fdce7eaaaf4a71a02ba75b524b5f011ef509369df",
-      "InstalledVersion": "2.41-12+deb13u5",
+      "Fingerprint": "sha256:e922935f88b5f68dcdb86c770b6f57bb7c46f6908fb132854f44f168f9807e8b",
+      "InstalledVersion": "2.41-12+deb13u6",
       "LastModifiedDate": "2026-11-23T16:22:17.953Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u5",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13.8",
-        "UID": "cd1e20ed857925f7"
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-126765",
@@ -707,7 +707,7 @@
         "ubuntu": 2
       },
       "VulnerabilityID": "CVE-2026-126765",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
@@ -1291,9 +1291,9 @@
   "summary": {
     "findings": 23,
     "fixable": 0,
-    "image_id": "sha256:b9a72ba5f883ef6e6486aef946b10d929b68f0cf97d8ca73ff27a5f98d854f31",
-    "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:bf0d3db10555fa31c6307ed683c9aacd63aae302349dcecce4cc20533cefb659",
-    "scanned_at": "2026-12-08T16:03:24.403642+00:00",
+    "image_id": "sha256:0f0dbd5a879970f367f525abaf93d99265c31489f9d41bbc453d9308f695a26e",
+    "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:e64e9aa733f53eb5e3418a6277b2738145d8164c5406ef5ce92ddf6e0a3a84eb",
+    "scanned_at": "2026-12-08T17:56:47.129399+00:00",
     "scope": {
       "runtime": {
         "findings": 0,
