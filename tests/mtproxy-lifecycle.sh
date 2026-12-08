@@ -15,7 +15,7 @@ STATS_PORT=8888
 CLIENT_PORT=2398
 
 EXPECTED_COMMIT="$(jq -er \
-    '.applications["mtproto-proxy"].commit' \
+    '.applications["mtproxy"].commit' \
     versions.json)"
 
 die() {
