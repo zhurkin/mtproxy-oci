@@ -6,7 +6,22 @@ FROM @BUILD_IMAGE@ AS build-env
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update && \
+RUN set -eu; \
+    mkdir -p /build-info; \
+    inventory() { \
+        dpkg-query -W \
+            -f='${db:Status-Status}\t${binary:Package}\t${Version}\t${Architecture}\n' \
+            > /tmp/packages.list; \
+        awk -F '\t' '$1 == "installed" {print $2 "\t" $3 "\t" $4}' \
+            /tmp/packages.list > /tmp/packages.installed; \
+        LC_ALL=C sort /tmp/packages.installed > "$1"; \
+        test -s "$1"; \
+        rm -f /tmp/packages.list /tmp/packages.installed; \
+    }; \
+    inventory /build-info/base-packages.lock; \
+    apt-get -o APT::Update::Error-Mode=any update; \
+    apt-get upgrade -y --with-new-pkgs; \
+    inventory /build-info/upgraded-packages.lock; \
     apt-get install -y --no-install-recommends \
         ca-certificates \
         git \
@@ -15,20 +30,15 @@ RUN apt-get update && \
         libc6-dev \
         libssl-dev \
         zlib1g-dev \
-        binutils && \
-    rm -rf /var/lib/apt/lists/*
-
-RUN mkdir -p /build-info && \
-    dpkg-query -W \
-        -f='${db:Status-Status}\t${binary:Package}\t${Version}\t${Architecture}\n' \
-        > /tmp/packages.list && \
-    awk -F '\t' '$1 == "installed" {print $2 "\t" $3 "\t" $4}' \
-        /tmp/packages.list > /tmp/packages.installed && \
-    LC_ALL=C sort /tmp/packages.installed \
-        > /build-info/build-packages.lock && \
-    cd /build-info && \
-    sha256sum build-packages.lock > build-packages.sha256 && \
-    rm -f /tmp/packages.list /tmp/packages.installed
+        binutils; \
+    inventory /build-info/build-packages.lock; \
+    apt-get -s upgrade --with-new-pkgs \
+        > /build-info/apt-pending-upgrades.txt; \
+    rm -rf /var/lib/apt/lists/*; \
+    cd /build-info; \
+    sha256sum base-packages.lock > base-packages.sha256; \
+    sha256sum upgraded-packages.lock > upgraded-packages.sha256; \
+    sha256sum build-packages.lock > build-packages.sha256
 
 # ============================================================
 # Stage 2: Application build

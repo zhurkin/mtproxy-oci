@@ -102,6 +102,8 @@ jobs:
         run: |
           cd artifacts/build-info
 
+          sha256sum -c base-packages.sha256
+          sha256sum -c upgraded-packages.sha256
           sha256sum -c build-packages.sha256
 
           echo "===== UPSTREAM COMMIT ====="
@@ -112,6 +114,15 @@ jobs:
 
           echo "===== ELF DEPENDENCIES ====="
           cat mtproto-proxy.ldd
+
+          echo "===== BASE OS UPDATES ====="
+          diff -u base-packages.lock upgraded-packages.lock || test "$?" -eq 1
+
+          echo "===== BUILD DEPENDENCY CHANGES ====="
+          diff -u upgraded-packages.lock build-packages.lock || test "$?" -eq 1
+
+          echo "===== PENDING APT UPGRADES ====="
+          cat apt-pending-upgrades.txt
 
           echo "===== BUILD PACKAGES ====="
           cat build-packages.lock
