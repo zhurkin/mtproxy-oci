@@ -3,6 +3,11 @@ name: MTProxy OCI
 on:
   workflow_dispatch:
     inputs:
+      force:
+        description: "Force build even if inputs are unchanged"
+        type: boolean
+        required: false
+        default: false
       refresh:
         description: "Resolve latest upstream and base images"
         type: boolean
@@ -61,7 +66,15 @@ jobs:
         run: |
           ./scripts/prepare-build-env.sh "${IMAGE_NAME}"
 
+      - name: Build decision
+        id: decision
+        env:
+          FORCE_BUILD: ${{ inputs.force }}
+        run: |
+          ./scripts/build-decision.sh "${FORCE_BUILD}"
+
       - name: Build OCI image
+        if: steps.decision.outputs.build == 'true'
         run: |
           PLATFORM="$(jq -er '.platform' versions.json)"
 
@@ -75,16 +88,19 @@ jobs:
             mtproto-proxy/
 
       - name: Runtime smoke test
+        if: steps.decision.outputs.build == 'true'
         run: |
           ./tests/mtproto-proxy.sh "${IMAGE_NAME}:${IMAGE_TAG}"
 
       - name: Inspect image
+        if: steps.decision.outputs.build == 'true'
         run: |
           docker image inspect "${IMAGE_NAME}:${IMAGE_TAG}"
           docker image ls "${IMAGE_NAME}"
           docker history "${IMAGE_NAME}:${IMAGE_TAG}"
 
       - name: Extract build information
+        if: steps.decision.outputs.build == 'true'
         run: |
           mkdir -p artifacts/build-info
 
@@ -103,6 +119,7 @@ jobs:
           cp mtproto-proxy/Dockerfile artifacts/
 
       - name: Verify build environment reuse
+        if: steps.decision.outputs.build == 'true'
         run: |
           for file in base-packages.lock upgraded-packages.lock build-packages.lock; do
             cmp "prepared-build-info/${file}" "artifacts/build-info/${file}"
@@ -116,6 +133,7 @@ jobs:
           cat artifacts/build.fingerprint
 
       - name: Verify build information
+        if: steps.decision.outputs.build == 'true'
         run: |
           cd artifacts/build-info
 
@@ -154,6 +172,7 @@ jobs:
           test "$(cat mtproto-proxy.commit)" = "${EXPECTED_COMMIT}"
 
       - name: Upload build information
+        if: steps.decision.outputs.build == 'true'
         uses: actions/upload-artifact@v6
         with:
           name: mtproto-proxy-build-info

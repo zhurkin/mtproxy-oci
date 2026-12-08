@@ -44,13 +44,17 @@ docker image inspect \
 
 echo "===== BUILD INPUTS ====="
 
+printf "%s\n" "$PLATFORM" > prepared-build-info/platform
+
 sha256sum \
     mtproto-proxy/Dockerfile \
     apply-templates.sh \
     scripts/check-updates.sh \
     scripts/prepare-build-env.sh \
+    scripts/build-decision.sh \
     tests/mtproto-proxy.sh \
     .github/workflows/mtproto-proxy.yml \
+    prepared-build-info/platform \
     prepared-build-info/build-packages.lock \
     > prepared-build-info/build-inputs.sha256
 
