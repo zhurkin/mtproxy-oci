@@ -20,3 +20,6 @@ profiles-integration.json
 *.oci
 __pycache__/
 .venv/
+
+# Temporary build environment metadata
+/prepared-build-info/

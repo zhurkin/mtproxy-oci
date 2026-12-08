@@ -57,12 +57,16 @@ jobs:
           ./apply-templates.sh mtproto-proxy
           cat mtproto-proxy/Dockerfile
 
+      - name: Prepare build environment
+        run: |
+          ./scripts/prepare-build-env.sh "${IMAGE_NAME}"
+
       - name: Build OCI image
         run: |
           PLATFORM="$(jq -er '.platform' versions.json)"
 
           docker build \
-            --pull \
+            --build-context "build-env=docker-image://${IMAGE_NAME}:build-env" \
             --no-cache \
             --platform "${PLATFORM}" \
             --progress=plain \
@@ -97,6 +101,19 @@ jobs:
 
           cp versions.json artifacts/
           cp mtproto-proxy/Dockerfile artifacts/
+
+      - name: Verify build environment reuse
+        run: |
+          for file in base-packages.lock upgraded-packages.lock build-packages.lock; do
+            cmp "prepared-build-info/${file}" "artifacts/build-info/${file}"
+            echo "PASS: ${file}"
+          done
+
+          cp prepared-build-info/build-inputs.sha256 artifacts/
+          cp prepared-build-info/build.fingerprint artifacts/
+
+          echo "===== BUILD FINGERPRINT ====="
+          cat artifacts/build.fingerprint
 
       - name: Verify build information
         run: |

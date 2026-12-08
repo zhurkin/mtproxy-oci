@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+IMAGE="${1:?Usage: $0 IMAGE}"
+PLATFORM="$(jq -er '.platform' versions.json)"
+
+echo "===== PREPARE BUILD ENVIRONMENT ====="
+
+docker build \
+    --pull \
+    --no-cache \
+    --platform "$PLATFORM" \
+    --target build-env \
+    --progress=plain \
+    --tag "${IMAGE}:build-env" \
+    mtproto-proxy/
+
+echo "===== EXTRACT BUILD ENVIRONMENT ====="
+
+mkdir -p prepared-build-info
+
+CID="$(docker create "${IMAGE}:build-env" /bin/true)"
+
+trap 'docker rm -f "$CID" >/dev/null' EXIT
+
+docker cp \
+    "${CID}:/build-info/." \
+    prepared-build-info/
+
+(
+    cd prepared-build-info
+
+    sha256sum -c base-packages.sha256
+    sha256sum -c upgraded-packages.sha256
+    sha256sum -c build-packages.sha256
+)
+
+echo "===== BUILD ENVIRONMENT IMAGE ====="
+
+docker image inspect \
+    --format '{{.Id}}' \
+    "${IMAGE}:build-env"
+
+echo "===== BUILD INPUTS ====="
+
+sha256sum \
+    mtproto-proxy/Dockerfile \
+    apply-templates.sh \
+    scripts/check-updates.sh \
+    scripts/prepare-build-env.sh \
+    tests/mtproto-proxy.sh \
+    .github/workflows/mtproto-proxy.yml \
+    prepared-build-info/build-packages.lock \
+    > prepared-build-info/build-inputs.sha256
+
+cat prepared-build-info/build-inputs.sha256
+
+echo "===== BUILD FINGERPRINT ====="
+
+sha256sum prepared-build-info/build-inputs.sha256 |
+    awk '{print $1}' \
+    > prepared-build-info/build.fingerprint
+
+cat prepared-build-info/build.fingerprint
+
+echo "PASS: Build environment prepared"
