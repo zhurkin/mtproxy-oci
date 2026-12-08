@@ -176,6 +176,11 @@ jobs:
 
           test "$(cat mtproto-proxy.commit)" = "${EXPECTED_COMMIT}"
 
+      - name: SBOM and vulnerability scan
+        if: steps.decision.outputs.build == 'true'
+        run: |
+          ./scripts/scan-image.sh "${IMAGE_NAME}:${IMAGE_TAG}"
+
       - name: Upload build information
         if: steps.decision.outputs.build == 'true'
         uses: actions/upload-artifact@v6

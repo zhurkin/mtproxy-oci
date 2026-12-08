@@ -52,6 +52,7 @@ sha256sum \
     scripts/check-updates.sh \
     scripts/prepare-build-env.sh \
     scripts/build-decision.sh \
+    scripts/scan-image.sh \
     tests/mtproto-proxy.sh \
     tests/mtproto-proxy-lifecycle.sh \
     .github/workflows/mtproto-proxy.yml \
