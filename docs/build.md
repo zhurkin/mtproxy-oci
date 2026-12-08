@@ -6,10 +6,10 @@ Generated from the published release and latest security scan. Do not edit manua
 
 | Field | Value |
 | --- | --- |
-| Release | [2026.12.08-19](https://github.com/zhurkin/mtproxy-oci/releases/tag/2026.12.08-19) |
+| Release | [2026.12.08-20](https://github.com/zhurkin/mtproxy-oci/releases/tag/2026.12.08-20) |
 | Upstream commit | [`96cfd2faeeb6`](https://github.com/TelegramMessenger/MTProxy/commit/96cfd2faeeb6f0c98a79b5d2c5f1dc94fdff3806) |
-| Build revision | [`74c7df24a4c2`](https://github.com/zhurkin/mtproxy-oci/commit/74c7df24a4c2c37506e39c04254a332f2b8222c5) |
-| Build run | [GitHub Actions 48124115809](https://github.com/zhurkin/mtproxy-oci/actions/runs/48124115809) |
+| Build revision | [`fc713bf2c8ba`](https://github.com/zhurkin/mtproxy-oci/commit/fc713bf2c8ba7fceb8e033a4d8216f616fc8ce0e) |
+| Build run | [GitHub Actions 48125565892](https://github.com/zhurkin/mtproxy-oci/actions/runs/48125565892) |
 | Platform | `linux/amd64` |
 | Linkage | static |
 | Build image | `docker.io/library/debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0` |
@@ -23,13 +23,13 @@ Generated from the published release and latest security scan. Do not edit manua
 | Build packages | 153 |
 | Runtime packages | 6 |
 | Linked archive owners | 5 |
-| Binary SHA-256 | `80992b6d2862813d74bc6cf989cc0af758a2ffa3178f8d8a2b47e48427b681b2` |
-| Image ID | `sha256:0f0dbd5a879970f367f525abaf93d99265c31489f9d41bbc453d9308f695a26e` |
-| Manifest digest | `sha256:e64e9aa733f53eb5e3418a6277b2738145d8164c5406ef5ce92ddf6e0a3a84eb` |
+| Binary SHA-256 | `dcdb00ecd9408b366445fb6486cbf127e024176b9094a0a847825b6b1bb7d84f` |
+| Image ID | `sha256:61e7e6af43779b8ae6a9cec50cffdd41c1c1525388d45f7abf83ef65c2279f29` |
+| Manifest digest | `sha256:ff1a35e64e617e22478e2e7c937ca4f73729a6ab640976680613d814d736bb89` |
 | Build fingerprint | `9730d07da16337eee39611ba68590f8654b3cb30cda1cbf0f2371dcfdadd2906` |
 
 ```bash
-docker pull docker.io/zhurkinvs/mtproxy@sha256:e64e9aa733f53eb5e3418a6277b2738145d8164c5406ef5ce92ddf6e0a3a84eb
+docker pull docker.io/zhurkinvs/mtproxy@sha256:ff1a35e64e617e22478e2e7c937ca4f73729a6ab640976680613d814d736bb89
 ```
 
 ## Dependencies
@@ -59,7 +59,7 @@ docker pull docker.io/zhurkinvs/mtproxy@sha256:e64e9aa733f53eb5e3418a6277b273814
 
 ## Security overview
 
-Last scan (UTC): `2026-12-08T17:56:47.129399+00:00`. Unique CVEs: **23**. Package findings: **23**.
+Last scan (UTC): `2026-12-08T18:04:24.510081+00:00`. Unique CVEs: **23**. Package findings: **23**.
 
 Configured scanner: `ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36`.
 
@@ -68,7 +68,7 @@ Configured scanner: `ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e
 | Runtime | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Linked archive owners | 5 | 0 | 0 | 12 | 11 | 0 | 0 |
 
-[Release SBOM](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.08-19/sbom.cdx.json) · [Release CVE report](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.08-19/cve.json) · [Current CVE report](../security/cve.json) · [Summary](../security/summary.json)
+[Release SBOM](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.08-20/sbom.cdx.json) · [Release CVE report](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.08-20/cve.json) · [Current CVE report](../security/cve.json) · [Summary](../security/summary.json)
 
 Trivy matches Debian package/source versions. Findings do not establish that vulnerable code is present or reachable. The current report may change without a new release.
 
@@ -96,6 +96,6 @@ Tests use an isolated network. DNS configuration acceptance is not proof of a su
 
 ## Sources and downloads
 
-[Release assets](https://github.com/zhurkin/mtproxy-oci/releases/tag/2026.12.08-19) · [Corresponding source](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.08-19/mtproxy-source.tar.gz) · [SHA256SUMS](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.08-19/SHA256SUMS)
+[Release assets](https://github.com/zhurkin/mtproxy-oci/releases/tag/2026.12.08-20) · [Corresponding source](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.08-20/mtproxy-source.tar.gz) · [SHA256SUMS](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.08-20/SHA256SUMS)
 
 The source bundle contains application source and build definitions; exact dependency sources are available separately for releases with a source lock. See [Source information](sources.md) and [CI operations](ci.md). License compliance must be reviewed separately.
