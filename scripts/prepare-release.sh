@@ -100,14 +100,11 @@ cp artifacts/build.fingerprint artifacts/build-inputs.sha256 \
 cp artifacts/security/runtime-packages.lock artifacts/security/static-packages.lock \
     "$TMP_DIR/source/build-info/"
 
-# Keep exact Debian source packages for the linked archives and runtime inventory.
+# Resolve or prepare the shared dependency source set, then keep only the
+# application source and build definitions in the application bundle.
+./scripts/dependency-sources.sh prepare "${IMAGE%:*}:build-env"
 cp artifacts/security/debian-sources.tsv "$TMP_DIR/source/debian-sources.tsv"
-mkdir -p "$TMP_DIR/source/debian"
-docker run --rm --user 0:0 --env "SOURCE_OWNER=$(id -u):$(id -g)" \
-    --mount "type=bind,source=$(realpath scripts/collect-sources.sh),target=/collect-sources.sh,readonly" \
-    --mount "type=bind,source=$TMP_DIR/source,target=/sources" \
-    "${IMAGE%:*}:build-env" \
-    /bin/sh /collect-sources.sh /sources/debian-sources.tsv /sources/debian
+cp "$OUTPUT/sources.lock" "$TMP_DIR/source/sources.lock"
 
 tar -czf "$OUTPUT/mtproxy-source.tar.gz" -C "$TMP_DIR/source" .
 
@@ -122,6 +119,7 @@ jq -n \
     --arg binary_sha256 "$(sha256sum "$OUTPUT/mtproto-proxy-linux-amd64" | awk '{print $1}')" \
     --arg fingerprint "$(cat artifacts/build.fingerprint)" \
     --arg platform "$(jq -er '.platform' versions.json)" \
+    --arg source_lock_sha256 "$(sha256sum "$OUTPUT/sources.lock" | awk '{print $1}')" \
     '{
         schema_version: 1,
         version: $version,
@@ -132,7 +130,8 @@ jq -n \
         binary_sha256: $binary_sha256,
         linkage: "static",
         build_fingerprint: $fingerprint,
-        platform: $platform
+        platform: $platform,
+        source_lock_sha256: $source_lock_sha256
     }' > "$OUTPUT/release.json"
 
 echo "===== RELEASE CHECKSUMS ====="
@@ -143,6 +142,7 @@ echo "===== RELEASE CHECKSUMS ====="
     sha256sum \
         image.tar.gz \
         mtproxy-source.tar.gz \
+        sources.lock \
         mtproto-proxy-linux-amd64 \
         sbom.cdx.json \
         cve.json \
@@ -151,6 +151,9 @@ echo "===== RELEASE CHECKSUMS ====="
         release.json \
         > SHA256SUMS
 
+    if [[ -f debian-sources.tar.gz ]]; then
+        sha256sum debian-sources.tar.gz >> SHA256SUMS
+    fi
     sha256sum -c SHA256SUMS
 )
 

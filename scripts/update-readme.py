@@ -26,6 +26,15 @@ ref = r['image_ref']
 registry = ref.removeprefix('docker.io/').rsplit(':', 1)[0]
 pin = ref.rsplit(':', 1)[0] + '@' + r['manifest_digest']
 meta_path = root / 'build-details.json'
+source_lock_path = root / 'sources.lock'
+source_lock = None
+if r.get('source_lock_sha256'):
+    assert hashlib.sha256(source_lock_path.read_bytes()).hexdigest() == r['source_lock_sha256']
+    source_lock = json.loads(source_lock_path.read_text())
+source_links = f'[Corresponding source]({assets}/mtproxy-source.tar.gz)'
+if source_lock:
+    source_links = f'[Application source]({assets}/mtproxy-source.tar.gz) · [Dependency sources](docs/sources.md) · [Source lock]({assets}/sources.lock)'
+
 
 if args.artifacts:
     a = args.artifacts
@@ -95,7 +104,7 @@ lines = [f'[![build]({repo}/actions/workflows/mtproxy.yml/badge.svg?branch=main)
          '## Current release', '',
          f'**[{version}]({release})** | `{r["platform"]}` | static glibc | non-root', '',
          '```bash', f'docker pull {ref}', '```', '',
-         f'[Docker Hub](https://hub.docker.com/r/{registry}/tags?name={version}) · [Linux amd64 binary]({assets}/mtproto-proxy-linux-amd64) · [Corresponding source]({assets}/mtproxy-source.tar.gz) · [SHA256SUMS]({assets}/SHA256SUMS)', '',
+         f'[Docker Hub](https://hub.docker.com/r/{registry}/tags?name={version}) · [Linux amd64 binary]({assets}/mtproto-proxy-linux-amd64) · {source_links} · [SHA256SUMS]({assets}/SHA256SUMS)', '',
          '## Security overview', '',
          '| Critical | High | Medium | Low | Unknown | Fixable |', '| ---: | ---: | ---: | ---: | ---: | ---: |',
          '| ' + ' | '.join(str(s['severity'][x]) for x in ('CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'UNKNOWN')) + f' | {s["fixable"]} |', '',
@@ -147,5 +156,20 @@ for test in ['Non-root execution (UID/GID 65532)', 'Read-only root filesystem', 
 report += ['| End-to-end Telegram connectivity / all crypto modes | Not verified |', '',
            'Tests use an isolated network. DNS configuration acceptance is not proof of a successful backend protocol exchange.', '',
            '## Sources and downloads', '', f'[Release assets]({release}) · [Corresponding source]({assets}/mtproxy-source.tar.gz) · [SHA256SUMS]({assets}/SHA256SUMS)', '',
-           'The source bundle contains exact source packages and build definitions. License compliance must be reviewed separately. See [CI operations](ci.md).', '']
+           'The source bundle contains application source and build definitions; exact dependency sources are available separately for releases with a source lock. See [Source information](sources.md) and [CI operations](ci.md). License compliance must be reviewed separately.', '']
 Path('docs/build.md').write_text('\n'.join(report))
+
+if source_lock:
+    ds = source_lock['dependency_source_set']
+    source_report = ['# Corresponding sources', '', f'Application release: [{version}]({release}).', '',
+        f'[Application sources and build definitions]({assets}/mtproxy-source.tar.gz) · [Source lock]({assets}/sources.lock)', '',
+        f'[Shared Debian source archive]({ds["url"]})', '', f'Archive SHA-256: `{ds["archive_sha256"]}`', '',
+        '| Source package | Exact version | Upstream archive index |', '| --- | --- | --- |']
+    for pkg in source_lock['debian']:
+        source_report.append(f'| {pkg["name"]} | `{pkg["version"]}` | [Debian Snapshot]({pkg["upstream"]}) |')
+    source_report += ['', 'The shared archive is retained independently of application releases. Do not delete it while a published binary or OCI image references it.', '']
+else:
+    source_report = ['# Corresponding sources', '', f'Application release: [{version}]({release}).', '',
+                     f'[Full corresponding-source bundle]({assets}/mtproxy-source.tar.gz)', '',
+                     'This legacy release includes dependency source packages in the application archive.', '']
+Path('docs/sources.md').write_text('\n'.join(source_report))

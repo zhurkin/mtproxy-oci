@@ -11,6 +11,7 @@ case "$MODE" in
         cp artifacts/build-info/build-packages.lock "$BASELINE/"
         cp artifacts/security/runtime-packages.lock artifacts/security/static-packages.lock "$BASELINE/"
         cp artifacts/published/mtproxy.digest artifacts/published/release.json "$BASELINE/"
+        cp artifacts/release/sources.lock "$BASELINE/"
         cp artifacts/versions.json versions.json
         ;;
     security)
@@ -41,7 +42,7 @@ if [[ "${GITHUB_EVENT_NAME:-}" == schedule ]]; then
         > locks/mtproxy/last-check.json
 fi
 
-git add versions.json locks/mtproxy security README.md docs/build.md
+git add versions.json locks/mtproxy security README.md docs/build.md docs/sources.md
 if git diff --cached --quiet; then
     echo "No state changes"
     exit 0

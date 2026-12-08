@@ -56,6 +56,7 @@ sha256sum \
     scripts/scan-image.sh \
     scripts/security-report.py \
     scripts/collect-sources.sh \
+    scripts/dependency-sources.sh \
     scripts/prepare-release.sh \
     scripts/verify-release-assets.sh \
     tests/mtproxy.sh \

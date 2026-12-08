@@ -232,6 +232,8 @@ jobs:
 
       - name: Prepare release
         if: steps.decision.outputs.build == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           ./scripts/prepare-release.sh "${IMAGE_NAME}:${IMAGE_TAG}"
 
@@ -280,6 +282,7 @@ jobs:
             "$(jq -er '.build_revision' release.json)"
           test "$(sha256sum mtproto-proxy-linux-amd64 | awk '{print $1}')" = \
             "$(jq -er '.binary_sha256' release.json)"
+          test "$(sha256sum sources.lock | awk '{print $1}')" = "$(jq -er .source_lock_sha256 release.json)"
           cmp sbom.cdx.json ../security/sbom.cdx.json
           cmp cve.json ../security/cve.json
           (cd ../security; sha256sum -c package-locks.sha256)
@@ -339,6 +342,12 @@ jobs:
           echo "Image: $IMAGE_REF"
           echo "image_ref=$IMAGE_REF" >> "$GITHUB_OUTPUT"
 
+      - name: Publish or verify shared dependency sources
+        if: vars.PUBLICATION_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/dependency-sources.sh publish
+
       - name: Publish corresponding source and binary prerelease
         if: vars.PUBLICATION_ENABLED == 'true'
         env:
@@ -346,21 +355,22 @@ jobs:
         run: |
           VERSION="$(cat artifacts/release/version)"
           cd artifacts/release
-          sha256sum mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sbom.cdx.json cve.json > public-SHA256SUMS
+          sha256sum mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sources.lock sbom.cdx.json cve.json > public-SHA256SUMS
           mkdir -p public
           cp public-SHA256SUMS public/SHA256SUMS
           gh release create "$VERSION" \
-            mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sbom.cdx.json cve.json public/SHA256SUMS \
+            mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sources.lock sbom.cdx.json cve.json public/SHA256SUMS \
             --draft --prerelease --latest=false --target "$GITHUB_SHA" \
             --title "MTProxy $VERSION" \
-            --notes "Verified static binary and corresponding source. Container publication is pending."
+            --notes "Verified static binary and corresponding source. Dependency source archive: $(jq -er .dependency_source_set.url sources.lock). Container publication is pending."
           gh release edit "$VERSION" --draft=false --prerelease --latest=false
           gh release view "$VERSION" --json isDraft,isPrerelease,assets | jq -e '
             .isDraft == false and .isPrerelease == true and
-            ([.assets[].name] | index("mtproxy-source.tar.gz") != null)'
+            ([.assets[].name] | index("mtproxy-source.tar.gz") != null) and
+            ([.assets[].name] | index("sources.lock") != null)'
           cd ../..
           ./scripts/verify-release-assets.sh "$VERSION" artifacts/release \
-            mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sbom.cdx.json cve.json
+            mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sources.lock sbom.cdx.json cve.json
           ./scripts/verify-release-assets.sh "$VERSION" artifacts/release/public SHA256SUMS
 
       - name: Push verified image
@@ -427,22 +437,22 @@ jobs:
           VERSION="$(cat artifacts/release/version)"
           cp artifacts/published/release.json artifacts/published/mtproxy.digest artifacts/release/public/
           cd artifacts/release
-          cp mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sbom.cdx.json cve.json public/
+          cp mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sources.lock sbom.cdx.json cve.json public/
           (
             cd public
-            sha256sum mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sbom.cdx.json cve.json release.json mtproxy.digest > SHA256SUMS
+            sha256sum mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sources.lock sbom.cdx.json cve.json release.json mtproxy.digest > SHA256SUMS
             sha256sum -c SHA256SUMS
           )
           gh release upload "$VERSION" public/release.json public/mtproxy.digest public/SHA256SUMS --clobber
           cd ../..
           ./scripts/verify-release-assets.sh "$VERSION" artifacts/release/public \
-            mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sbom.cdx.json cve.json release.json mtproxy.digest SHA256SUMS
+            mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sources.lock sbom.cdx.json cve.json release.json mtproxy.digest SHA256SUMS
           cd artifacts/release
           gh release edit "$VERSION" --prerelease=false --latest \
-            --notes "Verified static binary and OCI image: $(jq -er .image_ref public/release.json)@$(cat public/mtproxy.digest)"
+            --notes "Verified static binary and OCI image: $(jq -er .image_ref public/release.json)@$(cat public/mtproxy.digest). Dependency source archive: $(jq -er .dependency_source_set.url sources.lock)"
           gh release view "$VERSION" --json isDraft,isPrerelease,assets | jq -e '
             .isDraft == false and .isPrerelease == false and
-            ([.assets[].name] | sort == (["SHA256SUMS","cve.json","mtproto-proxy-linux-amd64","mtproxy-source.tar.gz","mtproxy.digest","release.json","sbom.cdx.json"] | sort))'
+            ([.assets[].name] | sort == (["SHA256SUMS","cve.json","mtproto-proxy-linux-amd64","mtproxy-source.tar.gz","mtproxy.digest","release.json","sbom.cdx.json","sources.lock"] | sort))'
 
       - name: Commit published state and README
         if: vars.PUBLICATION_ENABLED == 'true'
