@@ -37,21 +37,25 @@ test "$IMAGE_USER" = "65532:65532" ||
 
 echo "PASS: $IMAGE_USER"
 
-echo "===== RUNTIME ELF DEPENDENCIES ====="
+echo "===== STATIC ELF ====="
 
-DEPENDENCIES="$(docker run \
-    "${SECURITY_ARGS[@]}" \
-    --entrypoint /lib64/ld-linux-x86-64.so.2 \
-    "$IMAGE" \
-    --list /usr/local/bin/mtproto-proxy)"
-
-printf '%s\n' "$DEPENDENCIES"
-
-if grep -q "not found" <<< "$DEPENDENCIES"; then
-    die "Missing runtime dependencies"
-fi
-
-echo "PASS: Runtime ELF dependencies"
+TMP_DIR="$(mktemp -d)"
+CID=""
+cleanup() {
+    if [[ -n "$CID" ]]; then docker rm -f "$CID" >/dev/null || true; fi
+    rm -rf -- "$TMP_DIR"
+}
+trap cleanup EXIT
+CID="$(docker create "$IMAGE")"
+docker cp "${CID}:/usr/local/bin/mtproto-proxy" "$TMP_DIR/mtproto-proxy"
+readelf -l "$TMP_DIR/mtproto-proxy" > "$TMP_DIR/program-headers"
+readelf -d "$TMP_DIR/mtproto-proxy" > "$TMP_DIR/dynamic"
+cat "$TMP_DIR/program-headers" "$TMP_DIR/dynamic"
+if grep -q INTERP "$TMP_DIR/program-headers"; then die "PT_INTERP present"; fi
+if grep -q NEEDED "$TMP_DIR/dynamic"; then die "DT_NEEDED present"; fi
+sha256sum "$TMP_DIR/mtproto-proxy"
+stat --format='%s bytes' "$TMP_DIR/mtproto-proxy"
+echo "PASS: Static ELF"
 
 echo "===== CLI SMOKE TEST ====="
 

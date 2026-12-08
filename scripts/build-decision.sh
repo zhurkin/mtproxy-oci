@@ -5,7 +5,7 @@ set -euo pipefail
 FORCE="${1:-false}"
 
 CURRENT="prepared-build-info"
-BASELINE="locks/mtproxy/verified"
+BASELINE="locks/mtproxy/published"
 
 BUILD=true
 REASON=""
@@ -29,6 +29,12 @@ read_fingerprint() {
 
     [[ "$fingerprint" == "$calculated" ]] ||
         die "Fingerprint integrity check failed: ${directory}"
+
+    local expected_package_hash actual_package_hash
+    expected_package_hash="$(awk '$2 == "prepared-build-info/build-packages.lock" {print $1}' "${directory}/build-inputs.sha256")"
+    actual_package_hash="$(sha256sum "${directory}/build-packages.lock" | awk '{print $1}')"
+    [[ "$expected_package_hash" == "$actual_package_hash" ]] ||
+        die "Package inventory integrity check failed: ${directory}"
 
     printf '%s\n' "$fingerprint"
 }

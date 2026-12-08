@@ -48,12 +48,16 @@ printf "%s\n" "$PLATFORM" > prepared-build-info/platform
 
 sha256sum \
     mtproxy/Dockerfile \
+    mtproxy/collect-static-info.sh \
     apply-templates.sh \
     scripts/check-updates.sh \
     scripts/prepare-build-env.sh \
     scripts/build-decision.sh \
     scripts/scan-image.sh \
+    scripts/security-report.py \
+    scripts/collect-sources.sh \
     scripts/prepare-release.sh \
+    scripts/verify-release-assets.sh \
     tests/mtproxy.sh \
     tests/mtproxy-lifecycle.sh \
     .github/workflows/mtproxy.yml \

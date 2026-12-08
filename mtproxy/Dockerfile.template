@@ -30,6 +30,7 @@ RUN set -eu; \
         libc6-dev \
         libssl-dev \
         zlib1g-dev \
+        libzstd-dev \
         binutils; \
     inventory /build-info/build-packages.lock; \
     apt-get -s upgrade --with-new-pkgs \
@@ -52,7 +53,9 @@ RUN git clone @SOURCE_REPOSITORY@ . && \
     git checkout --detach @SOURCE_COMMIT@ && \
     test "$(git rev-parse HEAD)" = "@SOURCE_COMMIT@"
 
-RUN make -j"$(nproc)"
+RUN mkdir -p /out && \
+    make -j"$(nproc)" \
+        LDFLAGS="-static -ggdb -rdynamic -Wl,-Map,/out/mtproxy.link.map -lcrypto -lz -lzstd -lm -lrt -pthread -ldl"
 
 RUN mkdir -p /out && \
     cp objs/bin/mtproto-proxy /out/mtproto-proxy && \
@@ -61,9 +64,13 @@ RUN mkdir -p /out && \
 
 RUN git rev-parse HEAD > /out/mtproto-proxy.commit && \
     gcc --version > /out/gcc.version && \
-    ldd /out/mtproto-proxy > /out/mtproto-proxy.ldd && \
-    cat /out/mtproto-proxy.ldd && \
-    ! grep -q "not found" /out/mtproto-proxy.ldd
+    readelf -l /out/mtproto-proxy > /out/elf-program-headers.txt && \
+    readelf -d /out/mtproto-proxy > /out/elf-dynamic.txt && \
+    ! grep -q INTERP /out/elf-program-headers.txt && \
+    ! grep -q NEEDED /out/elf-dynamic.txt
+
+COPY collect-static-info.sh /tmp/collect-static-info.sh
+RUN sh /tmp/collect-static-info.sh /out
 
 # ============================================================
 # Stage 3: Runtime
@@ -82,7 +89,8 @@ LABEL org.opencontainers.image.title="MTProxy" \
 COPY --from=build /out/mtproto-proxy /usr/local/bin/mtproto-proxy
 
 COPY --from=build /out/mtproto-proxy.commit /usr/share/build-info/mtproto-proxy.commit
-COPY --from=build /out/mtproto-proxy.ldd /usr/share/build-info/mtproto-proxy.ldd
+COPY --from=build /out/elf-*.txt /usr/share/build-info/
+COPY --from=build /out/static-info/ /usr/share/build-info/static-info/
 COPY --from=build /out/gcc.version /usr/share/build-info/gcc.version
 
 COPY --from=build-env /build-info/ /usr/share/build-info/

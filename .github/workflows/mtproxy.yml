@@ -1,6 +1,8 @@
 name: MTProxy OCI
 
 on:
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -12,7 +14,7 @@ on:
         description: "Resolve latest upstream and base images"
         type: boolean
         required: false
-        default: false
+        default: true
 
 permissions:
   contents: read
@@ -22,8 +24,50 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    name: Check schedule
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.AUTO_BUILD_ENABLED == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.interval.outputs.due }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check interval
+        id: interval
+        env:
+          INTERVAL: ${{ vars.CHECK_INTERVAL_HOURS || '24' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          HEAD_SHA="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/main" --jq '.object.sha')"
+          if [[ "$HEAD_SHA" != "$GITHUB_SHA" ]]; then
+            echo "Main advanced since this workflow was queued. Run again on current main."
+            if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then exit 1; fi
+            echo 'due=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            echo 'due=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [[ "$INTERVAL" =~ ^[1-9][0-9]{0,3}$ ]] && (( INTERVAL <= 8760 ))
+          LAST=0
+          if [[ -f locks/mtproxy/last-check.json ]]; then
+            LAST="$(jq -er '.checked_at | numbers' locks/mtproxy/last-check.json)"
+            [[ "$LAST" =~ ^[0-9]+$ ]]
+          fi
+          if (( $(date -u +%s) - LAST >= INTERVAL * 3600 )); then
+            echo 'due=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'due=false' >> "$GITHUB_OUTPUT"
+          fi
+
   build:
     name: Build MTProxy
+    needs: gate
+    if: needs.gate.outputs.due == 'true'
     outputs:
       build: ${{ steps.decision.outputs.build }}
     runs-on: ubuntu-24.04
@@ -47,7 +91,7 @@ jobs:
           jq --version
 
       - name: Prepare update candidate
-        if: ${{ inputs.refresh }}
+        if: github.event_name == 'schedule' || inputs.refresh
         run: |
           ./scripts/check-updates.sh --candidate versions.candidate.json
           echo "===== CANDIDATE DIFF ====="
@@ -71,7 +115,7 @@ jobs:
       - name: Build decision
         id: decision
         env:
-          FORCE_BUILD: ${{ inputs.force }}
+          FORCE_BUILD: ${{ inputs.force && 'true' || 'false' }}
         run: |
           ./scripts/build-decision.sh "${FORCE_BUILD}"
 
@@ -154,8 +198,11 @@ jobs:
           echo "===== COMPILER ====="
           cat gcc.version
 
-          echo "===== ELF DEPENDENCIES ====="
-          cat mtproto-proxy.ldd
+          echo "===== STATIC ELF ====="
+          cat elf-program-headers.txt elf-dynamic.txt
+          ! grep -q INTERP elf-program-headers.txt
+          ! grep -q NEEDED elf-dynamic.txt
+          cat static-info/packages.tsv
 
           echo "===== BASE OS UPDATES ====="
           diff -u base-packages.lock upgraded-packages.lock || test "$?" -eq 1
@@ -189,7 +236,7 @@ jobs:
           ./scripts/prepare-release.sh "${IMAGE_NAME}:${IMAGE_TAG}"
 
       - name: Upload build information
-        if: steps.decision.outputs.build == 'true'
+        if: always() && steps.decision.outputs.build == 'true'
         uses: actions/upload-artifact@v6
         with:
           name: mtproxy-build-info
@@ -202,12 +249,13 @@ jobs:
     needs: build
     if: needs.build.outputs.build == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
 
     permissions:
-      contents: read
+      contents: write
 
     steps:
+      - uses: actions/checkout@v6
       - name: Download verified build
         uses: actions/download-artifact@v8
         with:
@@ -230,6 +278,14 @@ jobs:
 
           test "${GITHUB_SHA}" = \
             "$(jq -er '.build_revision' release.json)"
+          test "$(sha256sum mtproto-proxy-linux-amd64 | awk '{print $1}')" = \
+            "$(jq -er '.binary_sha256' release.json)"
+          cmp sbom.cdx.json ../security/sbom.cdx.json
+          cmp cve.json ../security/cve.json
+          (cd ../security; sha256sum -c package-locks.sha256)
+          test "$(sha256sum ../build-inputs.sha256 | awk '{print $1}')" = "$(cat ../build.fingerprint)"
+          test "$(sha256sum ../build-info/build-packages.lock | awk '{print $1}')" = \
+            "$(awk '$2 == "prepared-build-info/build-packages.lock" {print $1}' ../build-inputs.sha256)"
 
           echo "PASS: Release integrity"
 
@@ -246,7 +302,11 @@ jobs:
           test "$EXPECTED_ID" = "$ACTUAL_ID"
 
           echo "Image ID: $ACTUAL_ID"
-          echo "PASS: Verified image restored"
+          CID="$(docker create mtproxy:test)"
+          trap 'docker rm -f "$CID" >/dev/null' EXIT
+          docker cp "${CID}:/usr/local/bin/mtproto-proxy" /tmp/verified-mtproxy
+          cmp /tmp/verified-mtproxy artifacts/release/mtproto-proxy-linux-amd64
+          echo "PASS: Verified image and binary restored"
 
       - name: Docker Hub authentication
         env:
@@ -278,6 +338,30 @@ jobs:
 
           echo "Image: $IMAGE_REF"
           echo "image_ref=$IMAGE_REF" >> "$GITHUB_OUTPUT"
+
+      - name: Publish corresponding source and binary prerelease
+        if: vars.PUBLICATION_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(cat artifacts/release/version)"
+          cd artifacts/release
+          sha256sum mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sbom.cdx.json cve.json > public-SHA256SUMS
+          mkdir -p public
+          cp public-SHA256SUMS public/SHA256SUMS
+          gh release create "$VERSION" \
+            mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sbom.cdx.json cve.json public/SHA256SUMS \
+            --draft --prerelease --latest=false --target "$GITHUB_SHA" \
+            --title "MTProxy $VERSION" \
+            --notes "Verified static binary and corresponding source. Container publication is pending."
+          gh release edit "$VERSION" --draft=false --prerelease --latest=false
+          gh release view "$VERSION" --json isDraft,isPrerelease,assets | jq -e '
+            .isDraft == false and .isPrerelease == true and
+            ([.assets[].name] | index("mtproxy-source.tar.gz") != null)'
+          cd ../..
+          ./scripts/verify-release-assets.sh "$VERSION" artifacts/release \
+            mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sbom.cdx.json cve.json
+          ./scripts/verify-release-assets.sh "$VERSION" artifacts/release/public SHA256SUMS
 
       - name: Push verified image
         if: vars.PUBLICATION_ENABLED == 'true'
@@ -335,6 +419,35 @@ jobs:
           echo "Manifest digest: $DIGEST"
           echo "PASS: Registry manifest verified"
 
+      - name: Finalize release and checksums
+        if: vars.PUBLICATION_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(cat artifacts/release/version)"
+          cp artifacts/published/release.json artifacts/published/mtproxy.digest artifacts/release/public/
+          cd artifacts/release
+          cp mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sbom.cdx.json cve.json public/
+          (
+            cd public
+            sha256sum mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sbom.cdx.json cve.json release.json mtproxy.digest > SHA256SUMS
+            sha256sum -c SHA256SUMS
+          )
+          gh release upload "$VERSION" public/release.json public/mtproxy.digest public/SHA256SUMS --clobber
+          cd ../..
+          ./scripts/verify-release-assets.sh "$VERSION" artifacts/release/public \
+            mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sbom.cdx.json cve.json release.json mtproxy.digest SHA256SUMS
+          cd artifacts/release
+          gh release edit "$VERSION" --prerelease=false --latest \
+            --notes "Verified static binary and OCI image: $(jq -er .image_ref public/release.json)@$(cat public/mtproxy.digest)"
+          gh release view "$VERSION" --json isDraft,isPrerelease,assets | jq -e '
+            .isDraft == false and .isPrerelease == false and
+            ([.assets[].name] | sort == (["SHA256SUMS","cve.json","mtproto-proxy-linux-amd64","mtproxy-source.tar.gz","mtproxy.digest","release.json","sbom.cdx.json"] | sort))'
+
+      - name: Commit published state and README
+        if: vars.PUBLICATION_ENABLED == 'true'
+        run: ./scripts/update-state.sh publish
+
       - name: Upload publication metadata
         if: vars.PUBLICATION_ENABLED == 'true'
         uses: actions/upload-artifact@v6
@@ -348,3 +461,29 @@ jobs:
         if: always()
         run: |
           docker logout docker.io
+
+  security:
+    name: Refresh published CVE report
+    needs: build
+    if: needs.build.outputs.build == 'false' && vars.PUBLICATION_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Pull exact published image
+        run: |
+          RELEASE=locks/mtproxy/published/release.json
+          REF="$(jq -er '.image_ref' "$RELEASE")"
+          DIGEST="$(jq -er '.manifest_digest' "$RELEASE")"
+          [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+          PIN="${REF%:*}@${DIGEST}"
+          docker pull --platform linux/amd64 "$PIN"
+          test "$(docker image inspect --format '{{.Id}}' "$PIN")" = "$(jq -er '.image_id' "$RELEASE")"
+          docker tag "$PIN" mtproxy:scan
+          echo "PUBLISHED_REF=$PIN" >> "$GITHUB_ENV"
+      - name: Rescan published image
+        run: ./scripts/scan-image.sh mtproxy:scan artifacts/security "$PUBLISHED_REF"
+      - name: Commit current security state and README
+        run: ./scripts/update-state.sh security

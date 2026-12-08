@@ -1,0 +1,33 @@
+# CI operations
+
+The main workflow tracks source commits, pinned Debian 13 Slim and Distroless Static manifests, the complete APT build inventory and the build definitions. A change triggers a new build. `force=true` bypasses the comparison. `refresh=false` builds the pins in `versions.json` rather than resolving the current channels.
+
+## Repository settings
+
+| Setting | Type | Meaning |
+| --- | --- | --- |
+| `DOCKERHUB_USERNAME` | Variable | Docker Hub namespace, `zhurkinvs` |
+| `DOCKERHUB_TOKEN` | Secret | Docker Hub read/write token |
+| `PUBLICATION_ENABLED` | Variable | `true` allows public releases and registry pushes; otherwise dry run |
+| `AUTO_BUILD_ENABLED` | Variable | `true` enables scheduled runs |
+| `CHECK_INTERVAL_HOURS` | Variable | Positive integer, default 24 |
+
+The scheduler ticks hourly at minute 17. A lightweight gate checks the last successful scheduled cycle before preparing APT or scanning. Manual runs bypass the interval. Enable automatic operation only after verifying the first public release. GitHub's scheduler is best-effort. A failed cycle does not advance the successful-check timestamp.
+
+```bash
+gh workflow run mtproxy.yml --ref main -f refresh=true -f force=false
+```
+
+## Publication
+
+The public GitHub Release and Docker Hub tag use the same UTC calendar version (`YYYY.MM.DD-run`, optional `a` for scheduled and `-rN` for reruns). The binary is copied from the verified image; no second compilation. The image tarball is temporary Actions data, never a public release asset. All report files are checksum-verified across jobs.
+
+The corresponding-source archive contains the exact upstream commit, project build definitions, build information, and the exact Debian source packages for runtime packages and owners of the linked static archives. APT source retrieval uses authenticated repository metadata and exact source versions. If a version has disappeared from the live APT indexes, source preparation fails closed; recover that exact version via authenticated Debian snapshots rather than substituting another version. Distroless provenance, license notices and corresponding-source completeness must be reviewed before enabling public distribution. The automated source bundle is not a legal determination.
+
+Publication first makes the source and binary available in a public prerelease, then pushes and verifies the container manifest against the tested image ID. It uploads final manifest metadata and checksums and marks the release as latest only after verification. This requires a repository that permits updating prerelease assets; immutable releases would need a different publication approach. The published fingerprint advances only after the full publication succeeded. Branch protections must permit the bot's state commits. A failed push of the Git state does not erase an already published release; inspect the release and registry before retrying. Retries have new version suffixes, so failed partial publications may leave prereleases or tags for manual reconciliation.
+
+## Security
+
+Trivy scans the actual runtime image and a synthetic Debian package inventory containing only the owners of archives actually selected by the GNU linker. The second scan is an approximation for static code: CVEs are matched to Debian package/source versions, not to reachability of individual functions. Upstream MTProxy source-level CVEs and unrecognized embedded code are not exhaustively detected. The combined CycloneDX SBOM identifies each scope explicitly. `cve.json` retains package findings and one selected scanner severity per finding. It is report-only, not a CVE-free guarantee.
+
+If build inputs are unchanged, the security job pulls the published image by digest, checks the image ID, rescans both scopes, and refreshes README and the current CVE report without recompilation. Release security assets remain unchanged. Package inventories and build fingerprint are tracked in Git, not separate public release downloads.

@@ -41,6 +41,14 @@ echo "===== EXPORT VERIFIED IMAGE ====="
 docker image save "$IMAGE" |
     gzip -n > "$OUTPUT/image.tar.gz"
 
+echo "===== EXTRACT VERIFIED BINARY ====="
+CID="$(docker create "$IMAGE")"
+trap 'docker rm -f "$CID" >/dev/null || true; rm -rf -- "$TMP_DIR"' EXIT
+docker cp "${CID}:/usr/local/bin/mtproto-proxy" "$OUTPUT/mtproto-proxy-linux-amd64"
+chmod 0755 "$OUTPUT/mtproto-proxy-linux-amd64"
+
+cp artifacts/security/sbom.cdx.json artifacts/security/cve.json "$OUTPUT/"
+
 echo "===== PREPARE CORRESPONDING SOURCE ====="
 
 SOURCE_REPOSITORY="$(jq -er \
@@ -87,9 +95,21 @@ cp mtproxy/Dockerfile \
 
 cp -a artifacts/build-info \
     "$TMP_DIR/source/build-info"
+cp artifacts/build.fingerprint artifacts/build-inputs.sha256 \
+    "$TMP_DIR/source/build-info/"
+cp artifacts/security/runtime-packages.lock artifacts/security/static-packages.lock \
+    "$TMP_DIR/source/build-info/"
 
-tar -czf "$OUTPUT/source.tar.gz" \
-    -C "$TMP_DIR/source" .
+# Keep exact Debian source packages for the linked archives and runtime inventory.
+cp artifacts/security/debian-sources.tsv "$TMP_DIR/source/debian-sources.tsv"
+mkdir -p "$TMP_DIR/source/debian"
+docker run --rm --user 0:0 --env "SOURCE_OWNER=$(id -u):$(id -g)" \
+    --mount "type=bind,source=$(realpath scripts/collect-sources.sh),target=/collect-sources.sh,readonly" \
+    --mount "type=bind,source=$TMP_DIR/source,target=/sources" \
+    "${IMAGE%:*}:build-env" \
+    /bin/sh /collect-sources.sh /sources/debian-sources.tsv /sources/debian
+
+tar -czf "$OUTPUT/mtproxy-source.tar.gz" -C "$TMP_DIR/source" .
 
 echo "===== RELEASE METADATA ====="
 
@@ -99,6 +119,7 @@ jq -n \
     --arg upstream_commit "$SOURCE_COMMIT" \
     --arg build_revision "$GITHUB_SHA" \
     --arg image_id "$(cat "$OUTPUT/image.id")" \
+    --arg binary_sha256 "$(sha256sum "$OUTPUT/mtproto-proxy-linux-amd64" | awk '{print $1}')" \
     --arg fingerprint "$(cat artifacts/build.fingerprint)" \
     --arg platform "$(jq -er '.platform' versions.json)" \
     '{
@@ -108,6 +129,8 @@ jq -n \
         upstream_commit: $upstream_commit,
         build_revision: $build_revision,
         image_id: $image_id,
+        binary_sha256: $binary_sha256,
+        linkage: "static",
         build_fingerprint: $fingerprint,
         platform: $platform
     }' > "$OUTPUT/release.json"
@@ -119,7 +142,10 @@ echo "===== RELEASE CHECKSUMS ====="
 
     sha256sum \
         image.tar.gz \
-        source.tar.gz \
+        mtproxy-source.tar.gz \
+        mtproto-proxy-linux-amd64 \
+        sbom.cdx.json \
+        cve.json \
         image.id \
         version \
         release.json \

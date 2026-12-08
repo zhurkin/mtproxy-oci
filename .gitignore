@@ -23,3 +23,6 @@ __pycache__/
 
 # Temporary build environment metadata
 /prepared-build-info/
+
+/artifacts/
+/versions.candidate.json
