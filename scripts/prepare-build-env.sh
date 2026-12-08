@@ -53,6 +53,7 @@ sha256sum \
     scripts/prepare-build-env.sh \
     scripts/build-decision.sh \
     scripts/scan-image.sh \
+    scripts/prepare-release.sh \
     tests/mtproxy.sh \
     tests/mtproxy-lifecycle.sh \
     .github/workflows/mtproxy.yml \

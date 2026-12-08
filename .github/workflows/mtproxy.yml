@@ -181,6 +181,11 @@ jobs:
         run: |
           ./scripts/scan-image.sh "${IMAGE_NAME}:${IMAGE_TAG}"
 
+      - name: Prepare release
+        if: steps.decision.outputs.build == 'true'
+        run: |
+          ./scripts/prepare-release.sh "${IMAGE_NAME}:${IMAGE_TAG}"
+
       - name: Upload build information
         if: steps.decision.outputs.build == 'true'
         uses: actions/upload-artifact@v6
