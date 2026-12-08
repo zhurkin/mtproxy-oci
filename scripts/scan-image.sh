@@ -20,6 +20,7 @@ docker cp "${CID}:/usr/local/bin/mtproto-proxy" "$TMP_DIR/mtproto-proxy"
 sha256sum "$TMP_DIR/mtproto-proxy" > "$TMP_DIR/info/mtproto-proxy.sha256"
 cp "$TMP_DIR/info/static-info/dpkg.status" "$TMP_DIR/static/var/lib/dpkg/status"
 cp "$TMP_DIR/info/static-info/os-release" "$TMP_DIR/static/etc/os-release"
+cp "$TMP_DIR/info/static-info/debian_version" "$TMP_DIR/static/etc/debian_version"
 docker image save --output "$TMP_DIR/image.tar" "$IMAGE"
 
 trivy() {

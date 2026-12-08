@@ -40,4 +40,5 @@ for package in libc6-dev libssl-dev zlib1g-dev libzstd-dev; do
 done
 awk -F '\t' '$1 ~ /^libgcc-[0-9]+-dev$/ { found=1 } END { exit !found }' "$INFO/packages.tsv"
 cp -L /etc/os-release "$INFO/os-release"
+cp -L /etc/debian_version "$INFO/debian_version"
 cat "$INFO/packages.tsv"
