@@ -24,6 +24,8 @@ concurrency:
 jobs:
   build:
     name: Build MTProxy
+    outputs:
+      build: ${{ steps.decision.outputs.build }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
@@ -194,3 +196,155 @@ jobs:
           path: artifacts/
           retention-days: 30
           if-no-files-found: error
+
+  publish:
+    name: Publish MTProxy
+    needs: build
+    if: needs.build.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Download verified build
+        uses: actions/download-artifact@v8
+        with:
+          name: mtproxy-build-info
+          path: artifacts/
+
+      - name: Verify release integrity
+        working-directory: artifacts/release
+        run: |
+          sha256sum -c SHA256SUMS
+
+          test "$(cat image.id)" = \
+            "$(jq -er '.image_id' release.json)"
+
+          test "$(cat version)" = \
+            "$(jq -er '.version' release.json)"
+
+          test "$(cat ../build.fingerprint)" = \
+            "$(jq -er '.build_fingerprint' release.json)"
+
+          test "${GITHUB_SHA}" = \
+            "$(jq -er '.build_revision' release.json)"
+
+          echo "PASS: Release integrity"
+
+      - name: Load verified image
+        run: |
+          docker image load \
+            --input artifacts/release/image.tar.gz
+
+          EXPECTED_ID="$(cat artifacts/release/image.id)"
+
+          ACTUAL_ID="$(docker image inspect \
+            --format '{{.Id}}' mtproxy:test)"
+
+          test "$EXPECTED_ID" = "$ACTUAL_ID"
+
+          echo "Image ID: $ACTUAL_ID"
+          echo "PASS: Verified image restored"
+
+      - name: Docker Hub authentication
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          test -n "$DOCKERHUB_USERNAME"
+          test -n "$DOCKERHUB_TOKEN"
+
+          printf '%s' "$DOCKERHUB_TOKEN" |
+            docker login docker.io \
+              --username "$DOCKERHUB_USERNAME" \
+              --password-stdin
+
+          echo "PASS: Docker Hub authentication"
+
+      - name: Prepare registry reference
+        id: registry
+        env:
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+        run: |
+          VERSION="$(cat artifacts/release/version)"
+
+          [[ "$VERSION" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9]+a?(-r[0-9]+)?$ ]]
+
+          IMAGE_REF="docker.io/${DOCKERHUB_USERNAME}/mtproxy:${VERSION}"
+
+          docker image tag mtproxy:test "$IMAGE_REF"
+
+          echo "Image: $IMAGE_REF"
+          echo "image_ref=$IMAGE_REF" >> "$GITHUB_OUTPUT"
+
+      - name: Push verified image
+        if: vars.PUBLICATION_ENABLED == 'true'
+        env:
+          IMAGE_REF: ${{ steps.registry.outputs.image_ref }}
+        run: |
+          docker image push "$IMAGE_REF"
+
+          echo "PASS: Image pushed"
+
+      - name: Verify registry manifest
+        if: vars.PUBLICATION_ENABLED == 'true'
+        env:
+          IMAGE_REF: ${{ steps.registry.outputs.image_ref }}
+        run: |
+          mkdir -p artifacts/published
+
+          docker buildx imagetools inspect \
+            "$IMAGE_REF" \
+            --format '{{json .Manifest}}' \
+            > artifacts/published/manifest-descriptor.json
+
+          DIGEST="$(jq -er '.digest' \
+            artifacts/published/manifest-descriptor.json)"
+
+          [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+
+          REPOSITORY="${IMAGE_REF%:*}"
+
+          docker buildx imagetools inspect \
+            --raw "${REPOSITORY}@${DIGEST}" \
+            > artifacts/published/manifest.json
+
+          EXPECTED_ID="$(cat artifacts/release/image.id)"
+
+          REMOTE_ID="$(jq -er '.config.digest' \
+            artifacts/published/manifest.json)"
+
+          test "$EXPECTED_ID" = "$REMOTE_ID"
+
+          printf '%s\n' "$DIGEST" \
+            > artifacts/published/mtproxy.digest
+
+          jq \
+            --arg image_ref "$IMAGE_REF" \
+            --arg manifest_digest "$DIGEST" \
+            '. + {
+              image_ref: $image_ref,
+              manifest_digest: $manifest_digest
+            }' \
+            artifacts/release/release.json \
+            > artifacts/published/release.json
+
+          echo "Image: $IMAGE_REF"
+          echo "Manifest digest: $DIGEST"
+          echo "PASS: Registry manifest verified"
+
+      - name: Upload publication metadata
+        if: vars.PUBLICATION_ENABLED == 'true'
+        uses: actions/upload-artifact@v6
+        with:
+          name: mtproxy-publication-info
+          path: artifacts/published/
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Docker Hub logout
+        if: always()
+        run: |
+          docker logout docker.io
