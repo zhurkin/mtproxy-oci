@@ -1,6 +1,6 @@
 # CI operations
 
-The main workflow tracks source commits, pinned Debian 13 Slim and Distroless Static manifests, the complete APT build inventory and the build definitions. A change triggers a new build. `force=true` bypasses the comparison. `refresh=false` builds the pins in `versions.json` rather than resolving the current channels.
+The main workflow tracks source commits, pinned Debian Slim and Distroless Static manifests (configured in `versions.json`), the complete APT build inventory and the build definitions. A change triggers a new build. `force=true` bypasses the comparison. `refresh=false` builds the pins in `versions.json` rather than resolving the current channels.
 
 ## Repository settings
 
@@ -31,3 +31,7 @@ Publication first makes the source and binary available in a public prerelease, 
 Trivy scans the actual runtime image and a synthetic Debian package inventory containing only the owners of archives actually selected by the GNU linker. The second scan is an approximation for static code: CVEs are matched to Debian package/source versions, not to reachability of individual functions. Upstream MTProxy source-level CVEs and unrecognized embedded code are not exhaustively detected. The combined CycloneDX SBOM identifies each scope explicitly. `cve.json` retains package findings and one selected scanner severity per finding. It is report-only, not a CVE-free guarantee.
 
 If build inputs are unchanged, the security job pulls the published image by digest, checks the image ID, rescans both scopes, and refreshes README and the current CVE report without recompilation. Release security assets remain unchanged. Package inventories and build fingerprint are tracked in Git, not separate public release downloads.
+
+## Documentation
+
+`docs/readme.template.md` is the editable template. `scripts/update-readme.py` generates the concise README and `docs/build.md` from published state and the current security report. Publication records exact build details from the verified artifact in `locks/mtproxy/published/build-details.json`; security refresh preserves them. Never use metadata from a different release.

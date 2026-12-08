@@ -29,7 +29,11 @@ REF="$(jq -er '.image_ref' "$BASELINE/release.json")"
 PIN="${REF%:*}@$(cat "$BASELINE/mtproxy.digest")"
 jq --arg pin "$PIN" '.image_ref = $pin' artifacts/security/summary.json > security/summary.json
 jq --arg pin "$PIN" '.summary.image_ref = $pin' artifacts/security/cve.json > security/cve.json
-python3 scripts/update-readme.py
+if [[ "$MODE" == publish ]]; then
+    python3 scripts/update-readme.py --artifacts artifacts --run-id "$GITHUB_RUN_ID"
+else
+    python3 scripts/update-readme.py
+fi
 
 if [[ "${GITHUB_EVENT_NAME:-}" == schedule ]]; then
     jq -n --argjson checked_at "$(date -u +%s)" \
@@ -37,7 +41,7 @@ if [[ "${GITHUB_EVENT_NAME:-}" == schedule ]]; then
         > locks/mtproxy/last-check.json
 fi
 
-git add versions.json locks/mtproxy security README.md
+git add versions.json locks/mtproxy security README.md docs/build.md
 if git diff --cached --quiet; then
     echo "No state changes"
     exit 0
