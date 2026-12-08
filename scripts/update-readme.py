@@ -159,7 +159,17 @@ report += ['| End-to-end Telegram connectivity / all crypto modes | Not verified
            'The source bundle contains application source and build definitions; exact dependency sources are available separately for releases with a source lock. See [Source information](sources.md) and [CI operations](ci.md). License compliance must be reviewed separately.', '']
 Path('docs/build.md').write_text('\n'.join(report))
 
-if source_lock:
+if source_lock and source_lock.get('schema_version') == 2:
+    source_report = ['# Corresponding sources', '', f'Application release: [{version}]({release}).', '',
+        f'[Application sources and build definitions]({assets}/mtproxy-source.tar.gz) · [Source lock]({assets}/sources.lock)', '',
+        'The lock identifies exact Debian source files by URL, size and SHA-256.', '',
+        'To download and verify the dependency sources, obtain the source lock for this release and run:', '',
+        '```bash', 'python3 scripts/fetch-sources.py sources.lock --output-dir debian-sources', '```', '',
+        '| Source package | Exact version | Upstream archive index |', '| --- | --- | --- |']
+    for pkg in source_lock['debian']:
+        source_report.append(f'| {pkg["name"]} | `{pkg["version"]}` | [Debian Snapshot]({pkg["upstream"]}) |')
+    source_report += ['', 'Availability and licensing remain the responsibility of the distributor. Historical releases may use separate retained archives.', '']
+elif source_lock:
     ds = source_lock['dependency_source_set']
     source_report = ['# Corresponding sources', '', f'Application release: [{version}]({release}).', '',
         f'[Application sources and build definitions]({assets}/mtproxy-source.tar.gz) · [Source lock]({assets}/sources.lock)', '',

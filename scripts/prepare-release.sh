@@ -100,9 +100,16 @@ cp artifacts/build.fingerprint artifacts/build-inputs.sha256 \
 cp artifacts/security/runtime-packages.lock artifacts/security/static-packages.lock \
     "$TMP_DIR/source/build-info/"
 
-# Resolve or prepare the shared dependency source set, then keep only the
-# application source and build definitions in the application bundle.
-./scripts/dependency-sources.sh prepare "${IMAGE%:*}:build-env"
+# Resolve only metadata. Keep previous release identities immutable.
+SOURCE_ARGS=()
+for LOCK in locks/mtproxy/source-reference.lock locks/mtproxy/published/sources.lock; do
+    if [[ -f "$LOCK" ]]; then
+        SOURCE_ARGS+=(--previous-lock "$LOCK")
+    fi
+done
+python3 scripts/source-lock.py artifacts/security/debian-sources.tsv \
+    "$OUTPUT/sources.lock" "${SOURCE_ARGS[@]}"
+python3 scripts/fetch-sources.py "$OUTPUT/sources.lock" --check-only
 cp artifacts/security/debian-sources.tsv "$TMP_DIR/source/debian-sources.tsv"
 cp "$OUTPUT/sources.lock" "$TMP_DIR/source/sources.lock"
 
@@ -151,9 +158,6 @@ echo "===== RELEASE CHECKSUMS ====="
         release.json \
         > SHA256SUMS
 
-    if [[ -f debian-sources.tar.gz ]]; then
-        sha256sum debian-sources.tar.gz >> SHA256SUMS
-    fi
     sha256sum -c SHA256SUMS
 )
 

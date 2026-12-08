@@ -232,8 +232,6 @@ jobs:
 
       - name: Prepare release
         if: steps.decision.outputs.build == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           ./scripts/prepare-release.sh "${IMAGE_NAME}:${IMAGE_TAG}"
 
@@ -342,11 +340,16 @@ jobs:
           echo "Image: $IMAGE_REF"
           echo "image_ref=$IMAGE_REF" >> "$GITHUB_OUTPUT"
 
-      - name: Publish or verify shared dependency sources
+      - name: Verify source publication approval
         if: vars.PUBLICATION_ENABLED == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: ./scripts/dependency-sources.sh publish
+          SOURCE_LINKS_APPROVED: ${{ vars.SOURCE_LINKS_APPROVED }}
+        run: |
+          test "$SOURCE_LINKS_APPROVED" = true || {
+            echo "::error::Snapshot-only publication requires completed source/license/relink review."
+            exit 1
+          }
+          python3 scripts/fetch-sources.py artifacts/release/sources.lock --check-only
 
       - name: Publish corresponding source and binary prerelease
         if: vars.PUBLICATION_ENABLED == 'true'
@@ -362,7 +365,7 @@ jobs:
             mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sources.lock sbom.cdx.json cve.json public/SHA256SUMS \
             --draft --prerelease --latest=false --target "$GITHUB_SHA" \
             --title "MTProxy $VERSION" \
-            --notes "Verified static binary and corresponding source. Dependency source archive: $(jq -er .dependency_source_set.url sources.lock). Container publication is pending."
+            --notes "Verified static binary and corresponding source. Exact Debian source URLs and SHA-256 checksums: sources.lock. Container publication is pending."
           gh release edit "$VERSION" --draft=false --prerelease --latest=false
           gh release view "$VERSION" --json isDraft,isPrerelease,assets | jq -e '
             .isDraft == false and .isPrerelease == true and
@@ -449,7 +452,7 @@ jobs:
             mtproto-proxy-linux-amd64 mtproxy-source.tar.gz sources.lock sbom.cdx.json cve.json release.json mtproxy.digest SHA256SUMS
           cd artifacts/release
           gh release edit "$VERSION" --prerelease=false --latest \
-            --notes "Verified static binary and OCI image: $(jq -er .image_ref public/release.json)@$(cat public/mtproxy.digest). Dependency source archive: $(jq -er .dependency_source_set.url sources.lock)"
+            --notes "Verified static binary and OCI image: $(jq -er .image_ref public/release.json)@$(cat public/mtproxy.digest). Exact Debian source URLs and SHA-256 checksums: sources.lock"
           gh release view "$VERSION" --json isDraft,isPrerelease,assets | jq -e '
             .isDraft == false and .isPrerelease == false and
             ([.assets[].name] | sort == (["SHA256SUMS","cve.json","mtproto-proxy-linux-amd64","mtproxy-source.tar.gz","mtproxy.digest","release.json","sbom.cdx.json","sources.lock"] | sort))'
@@ -495,5 +498,11 @@ jobs:
           echo "PUBLISHED_REF=$PIN" >> "$GITHUB_ENV"
       - name: Rescan published image
         run: ./scripts/scan-image.sh mtproxy:scan artifacts/security "$PUBLISHED_REF"
+      - name: Check published source availability
+        run: |
+          LOCK=locks/mtproxy/published/sources.lock
+          if [[ -f "$LOCK" ]] && [[ "$(jq -er .schema_version "$LOCK")" == 2 ]]; then
+            python3 scripts/fetch-sources.py "$LOCK" --check-only
+          fi
       - name: Commit current security state and README
         run: ./scripts/update-state.sh security
