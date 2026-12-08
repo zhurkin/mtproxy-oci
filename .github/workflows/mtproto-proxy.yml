@@ -2,6 +2,12 @@ name: MTProxy OCI
 
 on:
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Resolve latest upstream and base images"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -32,6 +38,14 @@ jobs:
           docker version
           docker info
           jq --version
+
+      - name: Prepare update candidate
+        if: ${{ inputs.refresh }}
+        run: |
+          ./scripts/check-updates.sh --candidate versions.candidate.json
+          echo "===== CANDIDATE DIFF ====="
+          diff -u versions.json versions.candidate.json || test "$?" -eq 1
+          mv versions.candidate.json versions.json
 
       - name: Validate configuration
         run: |

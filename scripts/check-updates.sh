@@ -7,10 +7,28 @@ ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 VERSIONS_FILE="versions.json"
+CANDIDATE_FILE=""
+
+die() {
+    printf 'ERROR: %s\n' "$*" >&2
+    exit 1
+}
+
+if [[ "$#" -gt 0 ]]; then
+    [[ "$#" -eq 2 && "$1" == "--candidate" ]] ||
+        die "Usage: $0 [--candidate FILE]"
+
+    CANDIDATE_FILE="$2"
+
+    [[ "$CANDIDATE_FILE" != "$VERSIONS_FILE" ]] ||
+        die "Candidate must not overwrite versions.json"
+fi
 
 PLATFORM="$(jq -er '.platform' "$VERSIONS_FILE")"
 OS="${PLATFORM%/*}"
 ARCH="${PLATFORM#*/}"
+
+CANDIDATE="$(cat "$VERSIONS_FILE")"
 
 CHANGES=0
 
@@ -72,6 +90,13 @@ check_image() {
         echo "Status: UNCHANGED"
     else
         echo "Status: UPDATE AVAILABLE"
+
+        CANDIDATE="$(jq \
+            --arg key "$key" \
+            --arg digest "$remote_digest" \
+            '.images[$key].digest = $digest' \
+            <<< "$CANDIDATE")"
+
         CHANGES=$((CHANGES + 1))
     fi
 }
@@ -93,10 +118,8 @@ check_source() {
         "$repository" "refs/heads/${branch}" |
         awk '{print $1}')"
 
-    [[ "$remote_commit" =~ ^[a-f0-9]{40}$ ]] || {
-        echo "ERROR: Invalid upstream commit"
-        exit 1
-    }
+    [[ "$remote_commit" =~ ^[a-f0-9]{40}$ ]] ||
+        die "Invalid upstream commit"
 
     printf '\n===== SOURCE: %s =====\n' "$app"
     printf 'Repository: %s\n' "$repository"
@@ -108,6 +131,13 @@ check_source() {
         echo "Status: UNCHANGED"
     else
         echo "Status: UPDATE AVAILABLE"
+
+        CANDIDATE="$(jq \
+            --arg app "$app" \
+            --arg commit "$remote_commit" \
+            '.applications[$app].commit = $commit' \
+            <<< "$CANDIDATE")"
+
         CHANGES=$((CHANGES + 1))
     fi
 }
@@ -130,6 +160,18 @@ if [[ "$CHANGES" -eq 0 ]]; then
     echo "Result: UP TO DATE"
 else
     echo "Result: UPDATE REQUIRED"
+fi
+
+if [[ -n "$CANDIDATE_FILE" ]]; then
+    TMP_FILE="$(mktemp "${CANDIDATE_FILE}.XXXXXX")"
+
+    trap 'rm -f -- "$TMP_FILE"' EXIT
+
+    jq . <<< "$CANDIDATE" > "$TMP_FILE"
+
+    mv "$TMP_FILE" "$CANDIDATE_FILE"
+
+    printf 'Candidate generated: %s\n' "$CANDIDATE_FILE"
 fi
 
 if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
