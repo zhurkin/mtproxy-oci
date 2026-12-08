@@ -26,7 +26,7 @@ Binary SHA-256: `5a39f59584b8a8c72688b7ddf68bef52444ad56b264beea8affeeba8f794c89
 
 ## Security status
 
-Last successful scan (UTC): `2026-12-08T15:23:52.933784+00:00`
+Last successful scan (UTC): `2026-12-08T15:32:44.619513+00:00`
 
 Unique vulnerability IDs: **23** · Package findings: **23** · Findings with a fixed version: **0**
 
