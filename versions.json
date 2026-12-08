@@ -14,7 +14,7 @@
     }
   },
   "applications": {
-    "mtproto-proxy": {
+    "mtproxy": {
       "repository": "https://github.com/TelegramMessenger/MTProxy.git",
       "branch": "master",
       "commit": "f36d8af769ffaeac36978d38c2c0f6d1104c2137",

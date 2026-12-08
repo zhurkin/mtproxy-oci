@@ -5,7 +5,7 @@ set -euo pipefail
 FORCE="${1:-false}"
 
 CURRENT="prepared-build-info"
-BASELINE="locks/mtproto-proxy/verified"
+BASELINE="locks/mtproxy/verified"
 
 BUILD=true
 REASON=""

@@ -73,7 +73,7 @@ FROM @RUNTIME_IMAGE@ AS runtime
 
 LABEL org.opencontainers.image.title="MTProxy" \
       org.opencontainers.image.description="Telegram MTProto Proxy" \
-      org.opencontainers.image.source="https://github.com/zhurkin/telegram-proxy-oci" \
+      org.opencontainers.image.source="https://github.com/zhurkin/mtproxy-oci" \
       org.opencontainers.image.url="@SOURCE_REPOSITORY@" \
       org.opencontainers.image.base.name="@RUNTIME_IMAGE@" \
       io.zhurkin.upstream.revision="@SOURCE_COMMIT@" \

@@ -14,7 +14,7 @@ docker build \
     --target build-env \
     --progress=plain \
     --tag "${IMAGE}:build-env" \
-    mtproto-proxy/
+    mtproxy/
 
 echo "===== EXTRACT BUILD ENVIRONMENT ====="
 
@@ -47,15 +47,15 @@ echo "===== BUILD INPUTS ====="
 printf "%s\n" "$PLATFORM" > prepared-build-info/platform
 
 sha256sum \
-    mtproto-proxy/Dockerfile \
+    mtproxy/Dockerfile \
     apply-templates.sh \
     scripts/check-updates.sh \
     scripts/prepare-build-env.sh \
     scripts/build-decision.sh \
     scripts/scan-image.sh \
-    tests/mtproto-proxy.sh \
-    tests/mtproto-proxy-lifecycle.sh \
-    .github/workflows/mtproto-proxy.yml \
+    tests/mtproxy.sh \
+    tests/mtproxy-lifecycle.sh \
+    .github/workflows/mtproxy.yml \
     prepared-build-info/platform \
     prepared-build-info/build-packages.lock \
     > prepared-build-info/build-inputs.sha256

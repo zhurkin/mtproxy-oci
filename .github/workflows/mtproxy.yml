@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: mtproto-proxy-build
+  group: mtproxy-build
   cancel-in-progress: false
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 30
 
     env:
-      IMAGE_NAME: mtproto-proxy
+      IMAGE_NAME: mtproxy
       IMAGE_TAG: test
 
     steps:
@@ -59,8 +59,8 @@ jobs:
 
       - name: Generate Dockerfile
         run: |
-          ./apply-templates.sh mtproto-proxy
-          cat mtproto-proxy/Dockerfile
+          ./apply-templates.sh mtproxy
+          cat mtproxy/Dockerfile
 
       - name: Prepare build environment
         run: |
@@ -85,17 +85,17 @@ jobs:
             --progress=plain \
             --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
             --tag "${IMAGE_NAME}:${IMAGE_TAG}" \
-            mtproto-proxy/
+            mtproxy/
 
       - name: Runtime smoke test
         if: steps.decision.outputs.build == 'true'
         run: |
-          ./tests/mtproto-proxy.sh "${IMAGE_NAME}:${IMAGE_TAG}"
+          ./tests/mtproxy.sh "${IMAGE_NAME}:${IMAGE_TAG}"
 
       - name: Runtime lifecycle test
         if: steps.decision.outputs.build == 'true'
         run: |
-          ./tests/mtproto-proxy-lifecycle.sh "${IMAGE_NAME}:${IMAGE_TAG}"
+          ./tests/mtproxy-lifecycle.sh "${IMAGE_NAME}:${IMAGE_TAG}"
 
       - name: Inspect image
         if: steps.decision.outputs.build == 'true'
@@ -121,7 +121,7 @@ jobs:
             > artifacts/image-inspect.json
 
           cp versions.json artifacts/
-          cp mtproto-proxy/Dockerfile artifacts/
+          cp mtproxy/Dockerfile artifacts/
 
       - name: Verify build environment reuse
         if: steps.decision.outputs.build == 'true'
@@ -171,7 +171,7 @@ jobs:
           wc -l build-packages.lock
 
           EXPECTED_COMMIT="$(jq -er \
-            '.applications["mtproto-proxy"].commit' \
+            '.applications["mtproxy"].commit' \
             ../versions.json)"
 
           test "$(cat mtproto-proxy.commit)" = "${EXPECTED_COMMIT}"
@@ -185,7 +185,7 @@ jobs:
         if: steps.decision.outputs.build == 'true'
         uses: actions/upload-artifact@v6
         with:
-          name: mtproto-proxy-build-info
+          name: mtproxy-build-info
           path: artifacts/
           retention-days: 30
           if-no-files-found: error
