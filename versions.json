@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "platform": "linux/amd64",
+  "images": {
+    "debian": {
+      "repository": "docker.io/library/debian",
+      "tag": "trixie-slim",
+      "digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
+    },
+    "distroless_base": {
+      "repository": "gcr.io/distroless/base-debian13",
+      "tag": "nonroot",
+      "digest": "sha256:b829eafe301110cc1d4e506c54a34d3bec972934911e26c10cbd2900f85ab252"
+    }
+  },
+  "applications": {
+    "mtproto-proxy": {
+      "repository": "https://github.com/TelegramMessenger/MTProxy.git",
+      "branch": "master",
+      "commit": "f36d8af769ffaeac36978d38c2c0f6d1104c2137",
+      "build_image": "debian",
+      "runtime_image": "distroless_base"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Generated Dockerfiles
+/*/Dockerfile
+/*/Dockerfile.tmp
+
+# Runtime secrets
+client-secret
+proxy-secret
+token.key
+profiles.json
+profiles-integration.json
+*.key
+*.pem
+.env
+.env.*
+
+# Local artifacts
+*.log
+*.tar
+*.tar.gz
+*.oci
+__pycache__/
+.venv/

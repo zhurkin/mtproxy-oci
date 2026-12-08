@@ -1,0 +1,84 @@
+# ============================================================
+# Stage 1: Build environment
+# ============================================================
+
+FROM @BUILD_IMAGE@ AS build-env
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        ca-certificates \
+        git \
+        make \
+        gcc \
+        libc6-dev \
+        libssl-dev \
+        zlib1g-dev \
+        binutils && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /build-info && \
+    dpkg-query -W \
+        -f='${db:Status-Status}\t${binary:Package}\t${Version}\t${Architecture}\n' \
+        > /tmp/packages.list && \
+    awk -F '\t' '$1 == "installed" {print $2 "\t" $3 "\t" $4}' \
+        /tmp/packages.list > /tmp/packages.installed && \
+    LC_ALL=C sort /tmp/packages.installed \
+        > /build-info/build-packages.lock && \
+    cd /build-info && \
+    sha256sum build-packages.lock > build-packages.sha256 && \
+    rm -f /tmp/packages.list /tmp/packages.installed
+
+# ============================================================
+# Stage 2: Application build
+# ============================================================
+
+FROM build-env AS build
+
+WORKDIR /build/MTProxy
+
+RUN git clone @SOURCE_REPOSITORY@ . && \
+    git checkout --detach @SOURCE_COMMIT@ && \
+    test "$(git rev-parse HEAD)" = "@SOURCE_COMMIT@"
+
+RUN make -j"$(nproc)"
+
+RUN mkdir -p /out && \
+    cp objs/bin/mtproto-proxy /out/mtproto-proxy && \
+    strip --strip-debug /out/mtproto-proxy && \
+    chmod 0755 /out/mtproto-proxy
+
+RUN git rev-parse HEAD > /out/mtproto-proxy.commit && \
+    gcc --version > /out/gcc.version && \
+    ldd /out/mtproto-proxy > /out/mtproto-proxy.ldd && \
+    cat /out/mtproto-proxy.ldd && \
+    ! grep -q "not found" /out/mtproto-proxy.ldd
+
+# ============================================================
+# Stage 3: Runtime
+# ============================================================
+
+FROM @RUNTIME_IMAGE@ AS runtime
+
+LABEL org.opencontainers.image.title="MTProxy" \
+      org.opencontainers.image.description="Telegram MTProto Proxy" \
+      org.opencontainers.image.source="https://github.com/zhurkin/telegram-proxy-oci" \
+      org.opencontainers.image.url="@SOURCE_REPOSITORY@" \
+      org.opencontainers.image.base.name="@RUNTIME_IMAGE@" \
+      io.zhurkin.upstream.revision="@SOURCE_COMMIT@" \
+      io.zhurkin.build.image="@BUILD_IMAGE@"
+
+COPY --from=build /out/mtproto-proxy /usr/local/bin/mtproto-proxy
+
+COPY --from=build /out/mtproto-proxy.commit /usr/share/build-info/mtproto-proxy.commit
+COPY --from=build /out/mtproto-proxy.ldd /usr/share/build-info/mtproto-proxy.ldd
+COPY --from=build /out/gcc.version /usr/share/build-info/gcc.version
+
+COPY --from=build-env /build-info/ /usr/share/build-info/
+
+USER 65532:65532
+
+WORKDIR /etc/mtproxy
+
+ENTRYPOINT ["/usr/local/bin/mtproto-proxy"]

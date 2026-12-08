@@ -1,0 +1,116 @@
+name: MTProxy OCI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mtproto-proxy-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build MTProxy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    env:
+      IMAGE_NAME: mtproto-proxy
+      IMAGE_TAG: test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Environment information
+        run: |
+          uname -a
+          docker version
+          docker info
+          jq --version
+
+      - name: Validate configuration
+        run: |
+          jq empty versions.json
+          bash -n apply-templates.sh
+
+      - name: Generate Dockerfile
+        run: |
+          ./apply-templates.sh mtproto-proxy
+          cat mtproto-proxy/Dockerfile
+
+      - name: Build OCI image
+        run: |
+          PLATFORM="$(jq -er '.platform' versions.json)"
+
+          docker build \
+            --pull \
+            --no-cache \
+            --platform "${PLATFORM}" \
+            --progress=plain \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --tag "${IMAGE_NAME}:${IMAGE_TAG}" \
+            mtproto-proxy/
+
+      - name: Inspect image
+        run: |
+          docker image inspect "${IMAGE_NAME}:${IMAGE_TAG}"
+          docker image ls "${IMAGE_NAME}"
+          docker history "${IMAGE_NAME}:${IMAGE_TAG}"
+
+      - name: Extract build information
+        run: |
+          mkdir -p artifacts/build-info
+
+          CID="$(docker create "${IMAGE_NAME}:${IMAGE_TAG}")"
+          trap 'docker rm -f "$CID" >/dev/null' EXIT
+
+          docker cp \
+            "${CID}:/usr/share/build-info/." \
+            artifacts/build-info/
+
+          docker image inspect \
+            "${IMAGE_NAME}:${IMAGE_TAG}" \
+            > artifacts/image-inspect.json
+
+          cp versions.json artifacts/
+          cp mtproto-proxy/Dockerfile artifacts/
+
+      - name: Verify build information
+        run: |
+          cd artifacts/build-info
+
+          sha256sum -c build-packages.sha256
+
+          echo "===== UPSTREAM COMMIT ====="
+          cat mtproto-proxy.commit
+
+          echo "===== COMPILER ====="
+          cat gcc.version
+
+          echo "===== ELF DEPENDENCIES ====="
+          cat mtproto-proxy.ldd
+
+          echo "===== BUILD PACKAGES ====="
+          cat build-packages.lock
+
+          echo "===== PACKAGE COUNT ====="
+          wc -l build-packages.lock
+
+          EXPECTED_COMMIT="$(jq -er \
+            '.applications["mtproto-proxy"].commit' \
+            ../versions.json)"
+
+          test "$(cat mtproto-proxy.commit)" = "${EXPECTED_COMMIT}"
+
+      - name: Upload build information
+        uses: actions/upload-artifact@v6
+        with:
+          name: mtproto-proxy-build-info
+          path: artifacts/
+          retention-days: 30
+          if-no-files-found: error
