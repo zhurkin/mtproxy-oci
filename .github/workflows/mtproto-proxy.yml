@@ -56,6 +56,10 @@ jobs:
             --tag "${IMAGE_NAME}:${IMAGE_TAG}" \
             mtproto-proxy/
 
+      - name: Runtime smoke test
+        run: |
+          ./tests/mtproto-proxy.sh "${IMAGE_NAME}:${IMAGE_TAG}"
+
       - name: Inspect image
         run: |
           docker image inspect "${IMAGE_NAME}:${IMAGE_TAG}"
