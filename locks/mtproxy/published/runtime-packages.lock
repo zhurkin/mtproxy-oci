@@ -1,0 +1,6 @@
+pkg:deb/debian/base-files@13.8%2Bdeb13u8?arch=amd64&distro=debian-13
+pkg:deb/debian/ca-certificates@20250419%2Bdeb13u1?arch=all&distro=debian-13
+pkg:deb/debian/media-types@13.0.0?arch=all&distro=debian-13
+pkg:deb/debian/netbase@6.5?arch=all&distro=debian-13
+pkg:deb/debian/tzdata-legacy@2026f-0%2Bdeb13u1?arch=all&distro=debian-13
+pkg:deb/debian/tzdata@2026f-0%2Bdeb13u1?arch=all&distro=debian-13

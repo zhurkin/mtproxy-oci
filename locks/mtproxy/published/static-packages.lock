@@ -1,0 +1,5 @@
+pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u5?arch=amd64&distro=debian-13
+pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13
+pkg:deb/debian/libssl-dev@3.5.10-1~deb13u1?arch=amd64&distro=debian-13
+pkg:deb/debian/libzstd-dev@1.5.7%2Bdfsg-1%2Bdeb13u1?arch=amd64&distro=debian-13
+pkg:deb/debian/zlib1g-dev@1%3A1.3.dfsg%2Breally1.3.1-1%2Bdeb13u1?arch=amd64&distro=debian-13
