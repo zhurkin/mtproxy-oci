@@ -53,6 +53,7 @@ sha256sum \
     scripts/prepare-build-env.sh \
     scripts/build-decision.sh \
     tests/mtproto-proxy.sh \
+    tests/mtproto-proxy-lifecycle.sh \
     .github/workflows/mtproto-proxy.yml \
     prepared-build-info/platform \
     prepared-build-info/build-packages.lock \

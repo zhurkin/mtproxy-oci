@@ -92,6 +92,11 @@ jobs:
         run: |
           ./tests/mtproto-proxy.sh "${IMAGE_NAME}:${IMAGE_TAG}"
 
+      - name: Runtime lifecycle test
+        if: steps.decision.outputs.build == 'true'
+        run: |
+          ./tests/mtproto-proxy-lifecycle.sh "${IMAGE_NAME}:${IMAGE_TAG}"
+
       - name: Inspect image
         if: steps.decision.outputs.build == 'true'
         run: |
