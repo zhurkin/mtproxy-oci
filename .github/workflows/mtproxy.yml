@@ -235,6 +235,15 @@ jobs:
         run: |
           ./scripts/prepare-release.sh "${IMAGE_NAME}:${IMAGE_TAG}"
 
+      - name: Verify static relink from release source
+        if: steps.decision.outputs.build == 'true'
+        run: |
+          docker run --rm --network none \
+            --mount "type=bind,source=$(realpath artifacts/release/mtproxy-source.tar.gz),target=/source.tar.gz,readonly" \
+            --mount "type=bind,source=$(realpath tests/mtproxy-relink.sh),target=/relink.sh,readonly" \
+            "${IMAGE_NAME}:build-env" \
+            /bin/sh /relink.sh /source.tar.gz
+
       - name: Upload build information
         if: always() && steps.decision.outputs.build == 'true'
         uses: actions/upload-artifact@v6

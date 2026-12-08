@@ -61,6 +61,7 @@ sha256sum \
     scripts/verify-release-assets.sh \
     tests/mtproxy.sh \
     tests/mtproxy-lifecycle.sh \
+    tests/mtproxy-relink.sh \
     .github/workflows/mtproxy.yml \
     prepared-build-info/platform \
     prepared-build-info/build-packages.lock \
