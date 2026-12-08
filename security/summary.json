@@ -1,9 +1,9 @@
 {
   "findings": 23,
   "fixable": 0,
-  "image_id": "sha256:4c8568413cdabb10de48be4a100fd9ea19492a4b5f29424e6df775fbf5062a64",
-  "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:8391e05a4f33bd94f38b7786d6834a85304db237e723600d45c441ce5570af9a",
-  "scanned_at": "2026-12-08T15:58:27.236793+00:00",
+  "image_id": "sha256:b9a72ba5f883ef6e6486aef946b10d929b68f0cf97d8ca73ff27a5f98d854f31",
+  "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:bf0d3db10555fa31c6307ed683c9aacd63aae302349dcecce4cc20533cefb659",
+  "scanned_at": "2026-12-08T16:03:24.403642+00:00",
   "scope": {
     "runtime": {
       "findings": 0,
