@@ -197,6 +197,8 @@ jobs:
           echo "PASS: Static CLI smoke test"
 
       - name: Static runtime lifecycle test
+        env:
+          STATIC_RUNTIME_TEST: "true"
         run: |
           ./tests/mtproxy-lifecycle.sh "$IMAGE"
 

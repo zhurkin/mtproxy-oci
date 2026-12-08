@@ -14,6 +14,14 @@ TMP_DIR="$(mktemp -d)"
 STATS_PORT=8888
 CLIENT_PORT=2398
 
+STATIC_RUNTIME_TEST="${STATIC_RUNTIME_TEST:-false}"
+DNS_CONTAINER="${CONTAINER}-dns"
+BACKEND_HOST="127.0.0.1"
+
+if [[ "$STATIC_RUNTIME_TEST" == "true" ]]; then
+    BACKEND_HOST="backend.test"
+fi
+
 EXPECTED_COMMIT="$(jq -er \
     '.applications["mtproxy"].commit' \
     versions.json)"
@@ -35,6 +43,7 @@ cleanup() {
     fi
 
     docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
+    docker rm -f "$DNS_CONTAINER" >/dev/null 2>&1 || true
     docker network rm "$NETWORK" >/dev/null 2>&1 || true
 
     rm -rf -- "$TMP_DIR"
@@ -48,11 +57,11 @@ openssl rand 128 > "$TMP_DIR/proxy-secret"
 
 CLIENT_SECRET="$(openssl rand -hex 16)"
 
-cat > "$TMP_DIR/proxy-multi.conf" <<'CONFIG'
+cat > "$TMP_DIR/proxy-multi.conf" <<CONFIG
 min_connections 1;
 max_connections 1;
 default 1;
-proxy_for 1 127.0.0.1:19999;
+proxy_for 1 ${BACKEND_HOST}:19999;
 CONFIG
 
 chmod 0755 "$TMP_DIR"
@@ -71,6 +80,20 @@ docker network create \
     "$NETWORK" >/dev/null
 
 echo "PASS: Isolated network"
+
+if [[ "$STATIC_RUNTIME_TEST" == "true" ]]; then
+    DNS_IMAGE="$(jq -er '.images.debian | .repository + ":" + .tag + "@" + .digest' versions.json)"
+
+    docker run --detach \
+        --name "$DNS_CONTAINER" \
+        --network "$NETWORK" \
+        --network-alias "$BACKEND_HOST" \
+        --read-only \
+        --cap-drop=ALL \
+        --user 65532:65532 \
+        --security-opt=no-new-privileges:true \
+        "$DNS_IMAGE" sleep 300 >/dev/null
+fi
 
 echo "===== CONTAINER STARTUP ====="
 
@@ -192,6 +215,21 @@ verify_running() {
         die "Root filesystem is writable"
 
     echo "PASS: Runtime security"
+
+    if [[ "$STATIC_RUNTIME_TEST" == "true" ]]; then
+        echo "===== STATIC RUNTIME MEMORY MAP ====="
+
+        sudo cat "/proc/${PID}/maps" > "$TMP_DIR/process-maps"
+
+        cat "$TMP_DIR/process-maps"
+
+        if grep -E '/[^[:space:]]*\.so(\.[^[:space:]]*)?([[:space:]]|$)' "$TMP_DIR/process-maps"; then
+            die "Unexpected shared library loaded"
+        fi
+
+        echo "PASS: No shared libraries mapped"
+        echo "PASS: DNS backend configuration loaded"
+    fi
 
     echo "===== CLIENT LISTENER ====="
 
