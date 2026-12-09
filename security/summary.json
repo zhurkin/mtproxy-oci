@@ -1,9 +1,9 @@
 {
-  "findings": 23,
+  "findings": 19,
   "fixable": 0,
-  "image_id": "sha256:61e7e6af43779b8ae6a9cec50cffdd41c1c1525388d45f7abf83ef65c2279f29",
-  "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:ff1a35e64e617e22478e2e7c937ca4f73729a6ab640976680613d814d736bb89",
-  "scanned_at": "2026-12-08T18:04:24.510081+00:00",
+  "image_id": "sha256:304f152a3aeef7cd58fbbbc9caa9ba6ff61ff0a8366c12bcb17c281e4a2e64a7",
+  "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:6d549534cfbc02e6b51c52bf50e7f2f4c8ace23e031deb37cd3192f2ea942342",
+  "scanned_at": "2026-12-09T03:50:54.722107+00:00",
   "scope": {
     "runtime": {
       "findings": 0,
@@ -18,25 +18,25 @@
       }
     },
     "static": {
-      "findings": 23,
+      "findings": 19,
       "fixable": 0,
       "packages": 5,
       "severity": {
         "CRITICAL": 0,
         "HIGH": 0,
-        "LOW": 11,
-        "MEDIUM": 12,
-        "UNKNOWN": 0
+        "LOW": 9,
+        "MEDIUM": 7,
+        "UNKNOWN": 3
       }
     }
   },
   "severity": {
     "CRITICAL": 0,
     "HIGH": 0,
-    "LOW": 11,
-    "MEDIUM": 12,
-    "UNKNOWN": 0
+    "LOW": 9,
+    "MEDIUM": 7,
+    "UNKNOWN": 3
   },
-  "unique_cves": 23,
+  "unique_cves": 19,
   "upstream_commit": "96cfd2faeeb6f0c98a79b5d2c5f1dc94fdff3806"
 }

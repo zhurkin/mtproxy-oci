@@ -2,231 +2,6 @@
   "findings": [
     {
       "CVSS": {
-        "redhat": {
-          "V3Score": 4.8,
-          "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L"
-        }
-      },
-      "CweIDs": [
-        "CWE-193"
-      ],
-      "DataSource": {
-        "ID": "debian",
-        "Name": "Debian Security Tracker",
-        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-      },
-      "Description": "Calling the wide scanf family of functions (swscanf, fwscanf, wscanf, vswscanf, vfwscanf and vwscanf) with a %s or %[ conversion without the 'l' length modifier in the GNU C Library version 2.2 to version 2.44 writes an extra null byte one past the end of the destination array when the converted multibyte string and its terminating null byte exactly fill that array.\n\nThese conversions store each wide input character into the caller's char array as a multibyte sequence.  The conversion ends with the sequence that returns to the initial shift state, which also stores the terminating null byte, and the functions then append a second null byte.  A destination sized for the converted string and one terminator, as the C standard requires the caller to provide, is therefore written one byte past its end.  The out-of-bounds byte is always a null byte, which may corrupt adjacent data or crash the process.  An attacker who supplies the input can trigger the overflow with a string whose converted length exactly fills the destination.\n\nThe narrow scanf functions, the %ls and %l[ conversions into a wchar_t array, and the 'a' and 'm' allocation modifiers are not affected, and storing a wide scanf conversion into a narrow char array is uncommon.  This issue affects all architectures and ABIs supported by the GNU C Library.",
-      "Fingerprint": "sha256:0f5048e7fb6b246a88b499e53e46c2d07642a5f325a697a49368ae01fc40c6d1",
-      "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-11-17T15:17:31.913Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u6",
-      "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
-        "UID": "3e82890c92e54ee2"
-      },
-      "PkgName": "libc6-dev",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-115819",
-      "PublishedDate": "2026-11-11T16:17:24.98Z",
-      "References": [
-        "https://access.redhat.com/security/cve/CVE-2026-115819",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-115819",
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=34989",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0027",
-        "https://www.cve.org/CVERecord?id=CVE-2026-115819"
-      ],
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "Title": "glibc: glibc: Memory corruption via out-of-bounds write in wide scanf functions",
-      "VendorSeverity": {
-        "redhat": 2,
-        "ubuntu": 2
-      },
-      "VulnerabilityID": "CVE-2026-115819",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
-      "scope": "static"
-    },
-    {
-      "CVSS": {
-        "redhat": {
-          "V3Score": 5.9,
-          "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
-        }
-      },
-      "CweIDs": [
-        "CWE-126"
-      ],
-      "DataSource": {
-        "ID": "debian",
-        "Name": "Debian Security Tracker",
-        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-      },
-      "Description": "Converting crafted CP949 input to UTF-8 character encoding and ignoring invalid characters, in the GNU C Library version 2.1 or later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the CP949 decoder encounters an invalid input byte sequence like '\\xa2\\xe8' it ends up advancing the pointer tracking the read buffer position twice.  If //IGNORE is set on the destination encoding and this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the target iconv function needs to set //IGNORE on the destination of the conversion and the input and encoding needs to be attacker controlled.",
-      "Fingerprint": "sha256:778feb19ff7afcd2d1802eed416d475584c0e9d755433e2905c53bc27cb5e8b4",
-      "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-12-03T22:17:28.08Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u6",
-      "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
-        "UID": "3e82890c92e54ee2"
-      },
-      "PkgName": "libc6-dev",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121757",
-      "PublishedDate": "2026-11-17T23:17:45.723Z",
-      "References": [
-        "https://access.redhat.com/security/cve/CVE-2026-121757",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-121757",
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=35016",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0029",
-        "https://www.cve.org/CVERecord?id=CVE-2026-121757",
-        "https://www.openwall.com/lists/oss-security/2026/11/17/32"
-      ],
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "Title": "glibc: glibc: Denial of Service via out-of-bounds read in CP949 character conversion",
-      "VendorSeverity": {
-        "redhat": 2,
-        "ubuntu": 2
-      },
-      "VulnerabilityID": "CVE-2026-121757",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
-      "scope": "static"
-    },
-    {
-      "CVSS": {
-        "redhat": {
-          "V3Score": 5.9,
-          "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
-        }
-      },
-      "CweIDs": [
-        "CWE-126"
-      ],
-      "DataSource": {
-        "ID": "debian",
-        "Name": "Debian Security Tracker",
-        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-      },
-      "Description": "Converting crafted ISO-2022-CN-EXT input in the GNU C Library version 2.2 through 2.44 may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the ISO-2022-CN-EXT decoder encounters an invalid input byte sequence like '\\x0e' it ends up advancing the pointer tracking the read buffer position twice.  If this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the input and encoding needs to be attacker controlled.",
-      "Fingerprint": "sha256:85651e0725a608784d4e5e8a4b969fa9964e048f00fb2d691cbc5b828808cb61",
-      "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-11-24T15:17:15.527Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u6",
-      "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
-        "UID": "3e82890c92e54ee2"
-      },
-      "PkgName": "libc6-dev",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121758",
-      "PublishedDate": "2026-11-17T23:17:45.85Z",
-      "References": [
-        "https://access.redhat.com/security/cve/CVE-2026-121758",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-121758",
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=34774",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00230",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0030",
-        "https://www.cve.org/CVERecord?id=CVE-2026-121758",
-        "https://www.openwall.com/lists/oss-security/2026/11/17/32"
-      ],
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "Title": "glibc: glibc: Denial of Service via out-of-bounds read in ISO-2022-CN-EXT decoder",
-      "VendorSeverity": {
-        "redhat": 2,
-        "ubuntu": 2
-      },
-      "VulnerabilityID": "CVE-2026-121758",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
-      "scope": "static"
-    },
-    {
-      "CweIDs": [
-        "CWE-126"
-      ],
-      "DataSource": {
-        "ID": "debian",
-        "Name": "Debian Security Tracker",
-        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-      },
-      "Description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
-      "Fingerprint": "sha256:bac55b404d5ce78edfbd16426d38a967c7c4feb139a6653d557569a602a90d45",
-      "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-12-03T22:17:28.257Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u6",
-      "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
-        "UID": "3e82890c92e54ee2"
-      },
-      "PkgName": "libc6-dev",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124024",
-      "PublishedDate": "2026-11-17T23:17:46.107Z",
-      "References": [
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=34914",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00231",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0031",
-        "https://www.cve.org/CVERecord?id=CVE-2026-124024",
-        "https://www.openwall.com/lists/oss-security/2026/11/17/32"
-      ],
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "Title": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character en ...",
-      "VendorSeverity": {
-        "ubuntu": 2
-      },
-      "VulnerabilityID": "CVE-2026-124024",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
-      "scope": "static"
-    },
-    {
-      "CVSS": {
-        "redhat": {
-          "V3Score": 7,
-          "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
-        }
-      },
-      "CweIDs": [
-        "CWE-22"
-      ],
-      "DataSource": {
-        "ID": "debian",
-        "Name": "Debian Security Tracker",
-        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-      },
-      "Description": "The gettext family of functions in the GNU C Library version 2.0 and later accept LANGUAGE environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANGUAGE in the environment of a program that uses gettext can make it load a message catalog (.mo file) from an arbitrary location in the file system.  A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.\n\nThe fix for CVE-2014-0475 rejects \"..\" path components in locale names passed to setlocale or taken from the LC_ALL, LC_* and LANG environment variables.  gettext reads LANGUAGE directly and appends each colon-separated entry to the message catalog directory, so that fix did not cover LANGUAGE.\n\nLANGUAGE is only used when the LC_MESSAGES locale is not \"C\", \"C.<encoding>\" or \"POSIX\", so the attacker must also be able to select another installed locale, for example through LANG or LC_ALL.  Exploitation also requires that the attacker can place the crafted file in a location readable by the target program, and that the environment crosses a trust boundary without the program running as AT_SECURE.  An example is an SSH server that accepts LANGUAGE and LANG from clients through the AcceptEnv directive and restricts an account to a forced command; the attacker may use this to escape the restriction.",
-      "Fingerprint": "sha256:9c4aa5e91173654d95c41c8472d8809f1702d5a9c0b81a2411f013846d96add5",
-      "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-10-31T04:18:21.89Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u6",
-      "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
-        "UID": "3e82890c92e54ee2"
-      },
-      "PkgName": "libc6-dev",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84243",
-      "PublishedDate": "2026-10-30T18:18:13.65Z",
-      "References": [
-        "https://access.redhat.com/security/cve/CVE-2026-84243",
-        "https://inbox.sourceware.org/libc-alpha/20261012112453.47383-1-avinal.xlvii@gmail.com",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-84243",
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=17142",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0025",
-        "https://ubuntu.com/security/notices/USN-9065-1",
-        "https://www.cve.org/CVERecord?id=CVE-2026-84243"
-      ],
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "Title": "glibc: glibc: Arbitrary code execution via directory traversal in LANGUAGE environment variable",
-      "VendorSeverity": {
-        "amazon": 3,
-        "photon": 3,
-        "redhat": 2,
-        "ubuntu": 2
-      },
-      "VulnerabilityID": "CVE-2026-84243",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
-      "scope": "static"
-    },
-    {
-      "CVSS": {
         "nvd": {
           "V2Score": 4,
           "V2Vector": "AV:N/AC:L/Au:S/C:N/I:N/A:P"
@@ -617,12 +392,6 @@
       "scope": "static"
     },
     {
-      "CVSS": {
-        "redhat": {
-          "V3Score": 3.7,
-          "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
-        }
-      },
       "CweIDs": [
         "CWE-415"
       ],
@@ -631,82 +400,90 @@
         "Name": "Debian Security Tracker",
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
-      "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 to version 2.44 may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  The re_dfa_add_node (the NFA node table) and build_range_exp (bracket ranges) grow several arrays with consecutive realloc calls and store the new pointers only after all of them succeed.  When a later call fails, the pattern buffer keeps pointers to blocks that were already freed, and the error cleanup frees them again.  In regexec, the back-reference cache (match_ctx_add_entry) frees its array when a realloc fails but keeps the pointer, which is freed again on the error path.\n\nAn attacker does not need to supply a crafted regular expression: patterns large enough to grow these arrays are common.  The failure has to hit a specific allocation, though, so the issue can only be reached when the system is already under memory pressure.  An attacker who supplies the pattern or the subject string has little control over which allocation fails, so the expected impact is a crash of the process.  This issue affects all architectures and ABIs supported by the GNU C Library.",
-      "Fingerprint": "sha256:6328ed35b549a6de11b62dd49a97cf1b3024340c9ee099b81496b4da71fa7548",
+      "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
+      "Fingerprint": "sha256:4907392d8a5e485a02442e2d5b2cb8e92721d29352d34151fd18ab33fbee604c",
       "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-11-17T15:17:27.667Z",
+      "LastModifiedDate": "2026-12-08T22:19:36.383Z",
       "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
         "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-100290",
-      "PublishedDate": "2026-11-11T16:17:24.667Z",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145112",
+      "PublishedDate": "2026-12-08T22:19:36.383Z",
       "References": [
-        "https://access.redhat.com/security/cve/CVE-2026-100290",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-100290",
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=31935",
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=34991",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0028",
-        "https://www.cve.org/CVERecord?id=CVE-2026-100290"
+        "https://sourceware.org/bugzilla/show_bug.cgi?id=35136",
+        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034;hb=HEAD"
       ],
-      "Severity": "LOW",
+      "Severity": "UNKNOWN",
       "Status": "affected",
-      "Title": "glibc: glibc: Denial of Service via memory allocation failure during regular expression processing",
-      "VendorSeverity": {
-        "redhat": 1,
-        "ubuntu": 2
-      },
-      "VulnerabilityID": "CVE-2026-100290",
+      "Title": "[Double free after allocation failure in regcomp and regexec]",
+      "VulnerabilityID": "CVE-2026-145112",
       "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
     {
-      "CVSS": {
-        "redhat": {
-          "V3Score": 3.7,
-          "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
-        }
-      },
       "CweIDs": [
-        "CWE-415"
+        "CWE-23"
       ],
       "DataSource": {
         "ID": "debian",
         "Name": "Debian Security Tracker",
         "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
-      "Description": "The glob functions in the GNU C Library versions 2.44 and earlier may free the same heap block twice when a memory allocation fails while glob prepends the directory name to the names it matched.  The names already rewritten are freed, but their pointers stay in the result vector, and the error path frees them again with globfree.\n\nThe allocation must fail after at least one name has been rewritten, so the issue can only be reached when the process is already close to its memory limit, for example under an address space limit (RLIMIT_AS) or on a 32-bit system.  The attacker needs control to make the result large enough to make the program or service run out of memory, either by controlling the glob pattern and having knowledge of the filesystem layout or through other means.  This issue affects all architectures and ABIs supported by the GNU C Library.",
-      "Fingerprint": "sha256:e922935f88b5f68dcdb86c770b6f57bb7c46f6908fb132854f44f168f9807e8b",
+      "Description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
+      "Fingerprint": "sha256:9f342bdab6a03c0ba9cf680c68c02dc0a7796958d65b5f05852923c0aae784f8",
       "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-11-23T16:22:17.953Z",
+      "LastModifiedDate": "2026-12-08T22:19:36.537Z",
       "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
         "UID": "3e82890c92e54ee2"
       },
       "PkgName": "libc6-dev",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-126765",
-      "PublishedDate": "2026-11-19T19:17:19.113Z",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146837",
+      "PublishedDate": "2026-12-08T22:19:36.537Z",
       "References": [
-        "http://www.openwall.com/lists/oss-security/2026/11/19/9",
-        "https://access.redhat.com/security/cve/CVE-2026-126765",
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-126765",
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=34993",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0032",
-        "https://sourceware.org/pipermail/libc-alpha/2026-November/182067.html",
-        "https://www.cve.org/CVERecord?id=CVE-2026-126765",
-        "https://www.openwall.com/lists/oss-security/2026/11/19/9"
+        "https://sourceware.org/bugzilla/show_bug.cgi?id=35137",
+        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0035;hb=HEAD"
       ],
-      "Severity": "LOW",
+      "Severity": "UNKNOWN",
       "Status": "affected",
-      "Title": "glibc: glibc: Denial of Service via double free in glob functions",
-      "VendorSeverity": {
-        "redhat": 1,
-        "ubuntu": 2
+      "Title": "[catopen: Directory traversal via the LANG environment variable]",
+      "VulnerabilityID": "CVE-2026-146837",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
+      "scope": "static"
+    },
+    {
+      "CweIDs": [
+        "CWE-122"
+      ],
+      "DataSource": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
       },
-      "VulnerabilityID": "CVE-2026-126765",
+      "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+      "Fingerprint": "sha256:40195c878d8b7fdf024cefcc4b37ce2beeda1e0dee2fa59f187e57ebc2ba97ed",
+      "InstalledVersion": "2.41-12+deb13u6",
+      "LastModifiedDate": "2026-12-08T23:18:29.59Z",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
+      "PkgIdentifier": {
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
+      },
+      "PkgName": "libc6-dev",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146838",
+      "PublishedDate": "2026-12-08T23:18:29.59Z",
+      "References": [
+        "https://sourceware.org/bugzilla/show_bug.cgi?id=35092",
+        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036;hb=HEAD"
+      ],
+      "Severity": "UNKNOWN",
+      "Status": "affected",
+      "Title": "[Potential buffer overflow in wcrtomb and wcsrtombs with the CP1255 charset]",
+      "VulnerabilityID": "CVE-2026-146838",
       "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
@@ -728,7 +505,7 @@
       "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
       "Fingerprint": "sha256:fde889d28726973c8be43f23ff552e462f8d72d101073bbfa696b567fb3dcd9b",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-12-01T15:17:45.56Z",
+      "LastModifiedDate": "2026-12-08T13:18:53.997Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -760,10 +537,11 @@
         "https://bugzilla.redhat.com/2478395",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478395",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2537811",
+        "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102010",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95619",
-        "https://errata.almalinux.org/9/ALSA-2026-98483.html",
+        "https://errata.almalinux.org/8/ALSA-2026-90915.html",
         "https://errata.rockylinux.org/RLSA-2026:98475",
         "https://linux.oracle.com/cve/CVE-2026-102010.html",
         "https://linux.oracle.com/errata/ELSA-2026-98580.html",
@@ -836,7 +614,7 @@
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
-        "https://errata.almalinux.org/9/ALSA-2026-98534.html",
+        "https://errata.almalinux.org/8/ALSA-2026-99632.html",
         "https://errata.rockylinux.org/RLSA-2026:98524",
         "https://linux.oracle.com/cve/CVE-2026-114690.html",
         "https://linux.oracle.com/errata/ELSA-2026-99632.html",
@@ -909,7 +687,7 @@
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
-        "https://errata.almalinux.org/9/ALSA-2026-98534.html",
+        "https://errata.almalinux.org/8/ALSA-2026-99632.html",
         "https://errata.rockylinux.org/RLSA-2026:98524",
         "https://linux.oracle.com/cve/CVE-2026-114691.html",
         "https://linux.oracle.com/errata/ELSA-2026-99632.html",
@@ -980,7 +758,7 @@
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
-        "https://errata.almalinux.org/9/ALSA-2026-98534.html",
+        "https://errata.almalinux.org/8/ALSA-2026-99632.html",
         "https://errata.rockylinux.org/RLSA-2026:98534",
         "https://gcc.gnu.org/cgit/gcc/commit/?id=5d419c69ce2e6b86d7da75f18736904885674219",
         "https://linux.oracle.com/cve/CVE-2026-115455.html",
@@ -1020,7 +798,7 @@
       "Description": "A flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption.",
       "Fingerprint": "sha256:11ca5badf404ad2720982f46e3efa2f1dc65543aeb0db9277f02070606a8cff7",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-11-24T12:17:19.36Z",
+      "LastModifiedDate": "2026-12-08T13:19:00.403Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -1033,6 +811,7 @@
         "https://access.redhat.com/errata/RHSA-2026:100125",
         "https://access.redhat.com/security/cve/CVE-2026-125709",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2569390",
+        "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-125709",
         "https://www.cve.org/CVERecord?id=CVE-2026-125709"
       ],
@@ -1065,7 +844,7 @@
       "Description": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
       "Fingerprint": "sha256:077a2405c9e45ed5a27551d2fc1b8714d84062a1a879f07639fabe1ab1db66ce",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-12-01T03:17:19.143Z",
+      "LastModifiedDate": "2026-12-08T13:21:00.173Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -1088,10 +867,11 @@
         "https://bugzilla.redhat.com/2537811",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478395",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2537811",
+        "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102010",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95619",
-        "https://errata.almalinux.org/9/ALSA-2026-98475.html",
+        "https://errata.almalinux.org/8/ALSA-2026-89830.html",
         "https://errata.rockylinux.org/RLSA-2026:98475",
         "https://gcc.gnu.org/pipermail/gcc-patches/2026-September/732381.html",
         "https://linux.oracle.com/cve/CVE-2026-95619.html",
@@ -1131,7 +911,7 @@
       "Description": "A flaw was found in gcc. An attacker could cause a Denial of Service (DoS) by passing a string that is not null-terminated to the std::from_chars() function in the libstdc++ library. This issue triggers an out-of-bounds read beyond the allocated buffer, potentially leading to invalid data parsing or an application crash.",
       "Fingerprint": "sha256:18d5e8fb8be3b311facec075ed4d26a55b56f01d58479163714c8aff7b78e925",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-12-01T04:17:17.83Z",
+      "LastModifiedDate": "2026-12-08T13:18:57.957Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -1160,11 +940,12 @@
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
+        "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
-        "https://errata.almalinux.org/9/ALSA-2026-98534.html",
+        "https://errata.almalinux.org/8/ALSA-2026-99632.html",
         "https://errata.rockylinux.org/RLSA-2026:98524",
         "https://linux.oracle.com/cve/CVE-2026-115456.html",
         "https://linux.oracle.com/errata/ELSA-2026-99632.html",
@@ -1289,11 +1070,11 @@
   ],
   "schema_version": 1,
   "summary": {
-    "findings": 23,
+    "findings": 19,
     "fixable": 0,
-    "image_id": "sha256:61e7e6af43779b8ae6a9cec50cffdd41c1c1525388d45f7abf83ef65c2279f29",
-    "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:ff1a35e64e617e22478e2e7c937ca4f73729a6ab640976680613d814d736bb89",
-    "scanned_at": "2026-12-08T18:04:24.510081+00:00",
+    "image_id": "sha256:304f152a3aeef7cd58fbbbc9caa9ba6ff61ff0a8366c12bcb17c281e4a2e64a7",
+    "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:6d549534cfbc02e6b51c52bf50e7f2f4c8ace23e031deb37cd3192f2ea942342",
+    "scanned_at": "2026-12-09T03:50:54.722107+00:00",
     "scope": {
       "runtime": {
         "findings": 0,
@@ -1308,26 +1089,26 @@
         }
       },
       "static": {
-        "findings": 23,
+        "findings": 19,
         "fixable": 0,
         "packages": 5,
         "severity": {
           "CRITICAL": 0,
           "HIGH": 0,
-          "LOW": 11,
-          "MEDIUM": 12,
-          "UNKNOWN": 0
+          "LOW": 9,
+          "MEDIUM": 7,
+          "UNKNOWN": 3
         }
       }
     },
     "severity": {
       "CRITICAL": 0,
       "HIGH": 0,
-      "LOW": 11,
-      "MEDIUM": 12,
-      "UNKNOWN": 0
+      "LOW": 9,
+      "MEDIUM": 7,
+      "UNKNOWN": 3
     },
-    "unique_cves": 23,
+    "unique_cves": 19,
     "upstream_commit": "96cfd2faeeb6f0c98a79b5d2c5f1dc94fdff3806"
   }
 }

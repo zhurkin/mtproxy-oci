@@ -1,8 +1,8 @@
 # Corresponding sources
 
-Application release: [2026.12.08-20](https://github.com/zhurkin/mtproxy-oci/releases/tag/2026.12.08-20).
+Application release: [2026.12.09-21a](https://github.com/zhurkin/mtproxy-oci/releases/tag/2026.12.09-21a).
 
-[Application sources and build definitions](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.08-20/mtproxy-source.tar.gz) · [Source lock](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.08-20/sources.lock)
+[Application sources and build definitions](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.09-21a/mtproxy-source.tar.gz) · [Source lock](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.09-21a/sources.lock)
 
 The lock identifies exact Debian source files by URL, size and SHA-256.
 
