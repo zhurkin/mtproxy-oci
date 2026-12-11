@@ -3,7 +3,7 @@
   "fixable": 0,
   "image_id": "sha256:304f152a3aeef7cd58fbbbc9caa9ba6ff61ff0a8366c12bcb17c281e4a2e64a7",
   "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:6d549534cfbc02e6b51c52bf50e7f2f4c8ace23e031deb37cd3192f2ea942342",
-  "scanned_at": "2026-12-10T07:43:47.041604+00:00",
+  "scanned_at": "2026-12-11T18:24:16.235868+00:00",
   "scope": {
     "runtime": {
       "findings": 0,
