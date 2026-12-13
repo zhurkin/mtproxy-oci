@@ -1,6 +1,43 @@
 {
   "findings": [
     {
+      "CweIDs": [
+        "CWE-415"
+      ],
+      "DataSource": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
+      "Fingerprint": "sha256:4907392d8a5e485a02442e2d5b2cb8e92721d29352d34151fd18ab33fbee604c",
+      "InstalledVersion": "2.41-12+deb13u6",
+      "LastModifiedDate": "2026-12-11T18:23:59.657Z",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
+      "PkgIdentifier": {
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
+      },
+      "PkgName": "libc6-dev",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145112",
+      "PublishedDate": "2026-12-08T22:19:36.383Z",
+      "References": [
+        "https://sourceware.org/bugzilla/show_bug.cgi?id=35136",
+        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034",
+        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034;hb=HEAD",
+        "https://www.cve.org/CVERecord?id=CVE-2026-145112"
+      ],
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "Title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
+      "VendorSeverity": {
+        "ubuntu": 2
+      },
+      "VulnerabilityID": "CVE-2026-145112",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
+      "scope": "static"
+    },
+    {
       "CVSS": {
         "nvd": {
           "V2Score": 4,
@@ -393,38 +430,6 @@
     },
     {
       "CweIDs": [
-        "CWE-415"
-      ],
-      "DataSource": {
-        "ID": "debian",
-        "Name": "Debian Security Tracker",
-        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-      },
-      "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-      "Fingerprint": "sha256:4907392d8a5e485a02442e2d5b2cb8e92721d29352d34151fd18ab33fbee604c",
-      "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-12-08T22:19:36.383Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u6",
-      "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
-        "UID": "3e82890c92e54ee2"
-      },
-      "PkgName": "libc6-dev",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-145112",
-      "PublishedDate": "2026-12-08T22:19:36.383Z",
-      "References": [
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=35136",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034;hb=HEAD"
-      ],
-      "Severity": "UNKNOWN",
-      "Status": "affected",
-      "Title": "The regcomp and regexec functions in the GNU C Library version 2.3 onw ...",
-      "VulnerabilityID": "CVE-2026-145112",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
-      "scope": "static"
-    },
-    {
-      "CweIDs": [
         "CWE-23"
       ],
       "DataSource": {
@@ -435,7 +440,7 @@
       "Description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
       "Fingerprint": "sha256:9f342bdab6a03c0ba9cf680c68c02dc0a7796958d65b5f05852923c0aae784f8",
       "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-12-08T22:19:36.537Z",
+      "LastModifiedDate": "2026-12-11T18:24:10.93Z",
       "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
@@ -467,7 +472,7 @@
       "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
       "Fingerprint": "sha256:40195c878d8b7fdf024cefcc4b37ce2beeda1e0dee2fa59f187e57ebc2ba97ed",
       "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-12-08T23:18:29.59Z",
+      "LastModifiedDate": "2026-12-11T18:24:11.063Z",
       "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
@@ -484,6 +489,39 @@
       "Status": "affected",
       "Title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
       "VulnerabilityID": "CVE-2026-146838",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
+      "scope": "static"
+    },
+    {
+      "CweIDs": [
+        "CWE-126"
+      ],
+      "DataSource": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "Description": "An application processing a crafted response from a compromised DNS server with RES_NOAAAA set in the GNU C Library versions 2.36 or later may potentially crash due to a read beyond buffer bounds.\n\nThe __res_noaaaa internal function assumes a well formed DNS response and when it does not receive one, it fails to set its input `result` length variable, leaving it uninitialized.  Subsequently, result processing internal routines may assume an incorrect response buffer length due to that variable being either uninitialized or stale and potentially read beyond the response buffer.  Information from these reads is not user-available, so the worst case impact is an application crash.",
+      "Fingerprint": "sha256:70109482e14aebb778a620106ae1a2f95de52edb2cfda570a3d994041928793e",
+      "InstalledVersion": "2.41-12+deb13u6",
+      "LastModifiedDate": "2026-12-12T07:17:42.817Z",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
+      "PkgIdentifier": {
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
+      },
+      "PkgName": "libc6-dev",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-148716",
+      "PublishedDate": "2026-12-11T22:18:18.61Z",
+      "References": [
+        "http://www.openwall.com/lists/oss-security/2026/12/12/4",
+        "https://sourceware.org/bugzilla/show_bug.cgi?id=CVE-2026-148716",
+        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0037;hb=HEAD"
+      ],
+      "Severity": "UNKNOWN",
+      "Status": "affected",
+      "Title": "An application processing a crafted response from a compromised DNS se ...",
+      "VulnerabilityID": "CVE-2026-148716",
       "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
@@ -505,7 +543,7 @@
       "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
       "Fingerprint": "sha256:fde889d28726973c8be43f23ff552e462f8d72d101073bbfa696b567fb3dcd9b",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-12-11T10:18:22.42Z",
+      "LastModifiedDate": "2026-12-11T12:19:54.56Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -581,6 +619,7 @@
         "https://linux.oracle.com/cve/CVE-2026-102010.html",
         "https://linux.oracle.com/errata/ELSA-2026-98580.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-102010",
+        "https://ubuntu.com/security/notices/USN-9787-1",
         "https://www.cve.org/CVERecord?id=CVE-2026-102010"
       ],
       "Severity": "MEDIUM",
@@ -889,7 +928,7 @@
       "Description": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
       "Fingerprint": "sha256:077a2405c9e45ed5a27551d2fc1b8714d84062a1a879f07639fabe1ab1db66ce",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-12-11T10:18:35.103Z",
+      "LastModifiedDate": "2026-12-11T13:18:05.8Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -1079,6 +1118,7 @@
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95690",
       "PublishedDate": "2026-11-18T12:17:24.037Z",
       "References": [
+        "https://access.redhat.com/errata/RHSA-2026:111466",
         "https://access.redhat.com/errata/RHSA-2026:111468",
         "https://access.redhat.com/security/cve/CVE-2026-95690",
         "https://bugzilla.redhat.com/2570341",
@@ -1122,13 +1162,15 @@
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
         "https://errata.almalinux.org/10/ALSA-2026-111468.html",
-        "https://errata.rockylinux.org/RLSA-2026:111468",
+        "https://errata.rockylinux.org/RLSA-2026:111466",
         "https://github.com/advisories/GHSA-g3cx-p9rc-jf32",
         "https://github.com/openssl/openssl/pull/33620",
         "https://github.com/openssl/openssl/pull/33620%20%28master%2C%204.1%20branch%29",
         "https://github.com/openssl/openssl/pull/33729",
         "https://github.com/openssl/openssl/pull/33729%20%284.0%2C%203.5%20branch%29",
-        "https://issues.redhat.com/browse/RHEL-289828",
+        "https://issues.redhat.com/browse/RHEL-289840",
+        "https://linux.oracle.com/cve/CVE-2026-95690.html",
+        "https://linux.oracle.com/errata/ELSA-2026-111468.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-95690",
         "https://www.cve.org/CVERecord?id=CVE-2026-95690"
       ],
@@ -1138,6 +1180,7 @@
       "VendorSeverity": {
         "alma": 3,
         "julia": 2,
+        "oracle-oval": 3,
         "redhat": 2,
         "rocky": 3,
         "ubuntu": 2
@@ -1196,11 +1239,11 @@
   ],
   "schema_version": 1,
   "summary": {
-    "findings": 19,
+    "findings": 20,
     "fixable": 0,
     "image_id": "sha256:304f152a3aeef7cd58fbbbc9caa9ba6ff61ff0a8366c12bcb17c281e4a2e64a7",
     "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:6d549534cfbc02e6b51c52bf50e7f2f4c8ace23e031deb37cd3192f2ea942342",
-    "scanned_at": "2026-12-11T18:24:16.235868+00:00",
+    "scanned_at": "2026-12-13T02:06:30.248463+00:00",
     "scope": {
       "runtime": {
         "findings": 0,
@@ -1215,14 +1258,14 @@
         }
       },
       "static": {
-        "findings": 19,
+        "findings": 20,
         "fixable": 0,
         "packages": 5,
         "severity": {
           "CRITICAL": 0,
           "HIGH": 0,
           "LOW": 9,
-          "MEDIUM": 7,
+          "MEDIUM": 8,
           "UNKNOWN": 3
         }
       }
@@ -1231,10 +1274,10 @@
       "CRITICAL": 0,
       "HIGH": 0,
       "LOW": 9,
-      "MEDIUM": 7,
+      "MEDIUM": 8,
       "UNKNOWN": 3
     },
-    "unique_cves": 19,
+    "unique_cves": 20,
     "upstream_commit": "96cfd2faeeb6f0c98a79b5d2c5f1dc94fdff3806"
   }
 }

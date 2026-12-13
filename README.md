@@ -23,9 +23,9 @@ docker pull docker.io/zhurkinvs/mtproxy:2026.12.09-21a
 
 | Critical | High | Medium | Low | Unknown | Fixable |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 | 0 | 7 | 9 | 3 | 0 |
+| 0 | 0 | 8 | 9 | 3 | 0 |
 
-**19 unique CVEs** · 6 runtime packages · 5 linked archive owners · Last scan: `2026-12-11 UTC`
+**20 unique CVEs** · 6 runtime packages · 5 linked archive owners · Last scan: `2026-12-13 UTC`
 
 [CycloneDX SBOM](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.09-21a/sbom.cdx.json) · [Current CVE report](security/cve.json) · [Detailed build report](docs/build.md)
 
