@@ -128,7 +128,7 @@ libuuid1:amd64	2.41.5-0+deb13u1	amd64
 libxxhash0:amd64	0.8.3-2	amd64
 libzstd-dev:amd64	1.5.7+dfsg-1+deb13u1	amd64
 libzstd1:amd64	1.5.7+dfsg-1+deb13u1	amd64
-linux-libc-dev	6.12.121-1	all
+linux-libc-dev	6.12.122-1	all
 login	1:4.16.0-2+really2.41.5-0+deb13u1	amd64
 login.defs	1:4.17.5-0+deb13u1	all
 make	4.4.1-2	amd64
