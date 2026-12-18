@@ -555,7 +555,7 @@
       "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
       "Fingerprint": "sha256:fde889d28726973c8be43f23ff552e462f8d72d101073bbfa696b567fb3dcd9b",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-12-15T23:18:09.537Z",
+      "LastModifiedDate": "2026-12-17T20:17:52.26Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -907,7 +907,7 @@
       "Description": "A flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption.",
       "Fingerprint": "sha256:11ca5badf404ad2720982f46e3efa2f1dc65543aeb0db9277f02070606a8cff7",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-12-08T13:19:00.403Z",
+      "LastModifiedDate": "2026-12-17T15:22:20.57Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -918,6 +918,7 @@
       "PublishedDate": "2026-11-10T12:17:18.407Z",
       "References": [
         "https://access.redhat.com/errata/RHSA-2026:100125",
+        "https://access.redhat.com/errata/RHSA-2026:117392",
         "https://access.redhat.com/security/cve/CVE-2026-125709",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2569390",
         "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
@@ -953,7 +954,7 @@
       "Description": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
       "Fingerprint": "sha256:077a2405c9e45ed5a27551d2fc1b8714d84062a1a879f07639fabe1ab1db66ce",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-12-15T23:23:08.367Z",
+      "LastModifiedDate": "2026-12-17T20:18:43.383Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -1277,7 +1278,7 @@
     "fixable": 0,
     "image_id": "sha256:fb625c28c8bb3a6e30b3b5e42ac2a8396afc7db9fc8af9f0c5cad058f0c4f2cd",
     "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:ddd457927ea7a1fe97e6505654c4ac4fffd841b968995a006f5aafc79a0ff268",
-    "scanned_at": "2026-12-17T02:34:29.964871+00:00",
+    "scanned_at": "2026-12-18T06:46:12.767735+00:00",
     "scope": {
       "runtime": {
         "findings": 0,
