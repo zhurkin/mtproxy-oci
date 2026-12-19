@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "version": "2026.12.17-34a",
+  "version": "2026.12.19-44a",
   "upstream_repository": "https://github.com/TelegramMessenger/MTProxy.git",
   "upstream_commit": "96cfd2faeeb6f0c98a79b5d2c5f1dc94fdff3806",
-  "build_revision": "f4306b5f31c0e56c90c97f7759b4d8bb9f4c865b",
-  "image_id": "sha256:fb625c28c8bb3a6e30b3b5e42ac2a8396afc7db9fc8af9f0c5cad058f0c4f2cd",
-  "binary_sha256": "7c2ef73210fe43355947a4adb2432ba53750cdb7793f5c1a2a6b29f9a615ef29",
+  "build_revision": "fc91ebb6670379a30a65b4a3af2f4ffb43852c0d",
+  "image_id": "sha256:9edb11db04484fe9438aa84ea8961d12084c1edf9ba8d23dda71d4e6b334cc98",
+  "binary_sha256": "4d6a8d91c74913e48387400f72fa1a36445fcd5e7eec151d6269cdf40a20ed5d",
   "linkage": "static",
-  "build_fingerprint": "8d4fc6c418bc776b3e0ae7a71ee2577f7210c61ffd040c7b89f5df6acc949a47",
+  "build_fingerprint": "56f1a5936352519ecb450a2e075d7d64c4ddf386a9f18e0ac879a8359bb89608",
   "platform": "linux/amd64",
   "source_lock_sha256": "25e2beddaf8fc26da83d2912e09fad4f178fc5d63b1b3588c4717555396df947",
-  "image_ref": "docker.io/zhurkinvs/mtproxy:2026.12.17-34a",
-  "manifest_digest": "sha256:ddd457927ea7a1fe97e6505654c4ac4fffd841b968995a006f5aafc79a0ff268"
+  "image_ref": "docker.io/zhurkinvs/mtproxy:2026.12.19-44a",
+  "manifest_digest": "sha256:20a76b0a280d0d1d41bc3a38d262698f5111821faf35d97e23c0ec01229e7870"
 }

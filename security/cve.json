@@ -12,7 +12,7 @@
       "Description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
       "Fingerprint": "sha256:4907392d8a5e485a02442e2d5b2cb8e92721d29352d34151fd18ab33fbee604c",
       "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-12-11T18:23:59.657Z",
+      "LastModifiedDate": "2026-12-18T23:22:45.91Z",
       "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
@@ -38,6 +38,83 @@
       "scope": "static"
     },
     {
+      "CweIDs": [
+        "CWE-23"
+      ],
+      "DataSource": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "Description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
+      "Fingerprint": "sha256:9f342bdab6a03c0ba9cf680c68c02dc0a7796958d65b5f05852923c0aae784f8",
+      "InstalledVersion": "2.41-12+deb13u6",
+      "LastModifiedDate": "2026-12-18T23:22:45.91Z",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
+      "PkgIdentifier": {
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
+      },
+      "PkgName": "libc6-dev",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146837",
+      "PublishedDate": "2026-12-08T22:19:36.537Z",
+      "References": [
+        "https://sourceware.org/bugzilla/show_bug.cgi?id=35137",
+        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0035",
+        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0035;hb=HEAD",
+        "https://www.cve.org/CVERecord?id=CVE-2026-146837"
+      ],
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "Title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
+      "VendorSeverity": {
+        "ubuntu": 2
+      },
+      "VulnerabilityID": "CVE-2026-146837",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
+      "scope": "static"
+    },
+    {
+      "CweIDs": [
+        "CWE-122"
+      ],
+      "DataSource": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+      "Fingerprint": "sha256:40195c878d8b7fdf024cefcc4b37ce2beeda1e0dee2fa59f187e57ebc2ba97ed",
+      "InstalledVersion": "2.41-12+deb13u6",
+      "LastModifiedDate": "2026-12-18T23:22:45.91Z",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
+      "PkgIdentifier": {
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
+      },
+      "PkgName": "libc6-dev",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146838",
+      "PublishedDate": "2026-12-08T23:18:29.59Z",
+      "References": [
+        "https://linux.oracle.com/cve/CVE-2026-146838.html",
+        "https://linux.oracle.com/errata/ELSA-2026-116484.html",
+        "https://sourceware.org/bugzilla/show_bug.cgi?id=35092",
+        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036",
+        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036;hb=HEAD",
+        "https://www.cve.org/CVERecord?id=CVE-2026-146838"
+      ],
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "Title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
+      "VendorSeverity": {
+        "oracle-oval": 3,
+        "ubuntu": 2
+      },
+      "VulnerabilityID": "CVE-2026-146838",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
+      "scope": "static"
+    },
+    {
       "CVSS": {
         "redhat": {
           "V3Score": 6.5,
@@ -55,7 +132,7 @@
       "Description": "An application processing a crafted response from a compromised DNS server with RES_NOAAAA set in the GNU C Library versions 2.36 or later may potentially crash due to a read beyond buffer bounds.\n\nThe __res_noaaaa internal function assumes a well formed DNS response and when it does not receive one, it fails to set its input `result` length variable, leaving it uninitialized.  Subsequently, result processing internal routines may assume an incorrect response buffer length due to that variable being either uninitialized or stale and potentially read beyond the response buffer.  Information from these reads is not user-available, so the worst case impact is an application crash.",
       "Fingerprint": "sha256:70109482e14aebb778a620106ae1a2f95de52edb2cfda570a3d994041928793e",
       "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-12-15T16:18:24.42Z",
+      "LastModifiedDate": "2026-12-18T23:22:45.91Z",
       "PkgID": "libc6-dev@2.41-12+deb13u6",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
@@ -474,70 +551,6 @@
       "scope": "static"
     },
     {
-      "CweIDs": [
-        "CWE-23"
-      ],
-      "DataSource": {
-        "ID": "debian",
-        "Name": "Debian Security Tracker",
-        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-      },
-      "Description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-      "Fingerprint": "sha256:9f342bdab6a03c0ba9cf680c68c02dc0a7796958d65b5f05852923c0aae784f8",
-      "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-12-11T18:24:10.93Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u6",
-      "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
-        "UID": "3e82890c92e54ee2"
-      },
-      "PkgName": "libc6-dev",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146837",
-      "PublishedDate": "2026-12-08T22:19:36.537Z",
-      "References": [
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=35137",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0035;hb=HEAD"
-      ],
-      "Severity": "UNKNOWN",
-      "Status": "affected",
-      "Title": "The catopen function in the GNU C Library version 2.0 and later accept ...",
-      "VulnerabilityID": "CVE-2026-146837",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
-      "scope": "static"
-    },
-    {
-      "CweIDs": [
-        "CWE-122"
-      ],
-      "DataSource": {
-        "ID": "debian",
-        "Name": "Debian Security Tracker",
-        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-      },
-      "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-      "Fingerprint": "sha256:40195c878d8b7fdf024cefcc4b37ce2beeda1e0dee2fa59f187e57ebc2ba97ed",
-      "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-12-11T18:24:11.063Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u6",
-      "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
-        "UID": "3e82890c92e54ee2"
-      },
-      "PkgName": "libc6-dev",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146838",
-      "PublishedDate": "2026-12-08T23:18:29.59Z",
-      "References": [
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=35092",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036;hb=HEAD"
-      ],
-      "Severity": "UNKNOWN",
-      "Status": "affected",
-      "Title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-      "VulnerabilityID": "CVE-2026-146838",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
-      "scope": "static"
-    },
-    {
       "CVSS": {
         "redhat": {
           "V3Score": 7,
@@ -555,7 +568,7 @@
       "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
       "Fingerprint": "sha256:fde889d28726973c8be43f23ff552e462f8d72d101073bbfa696b567fb3dcd9b",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-12-17T20:17:52.26Z",
+      "LastModifiedDate": "2026-12-18T05:19:17.087Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -614,6 +627,12 @@
         "https://access.redhat.com/errata/RHSA-2026:115178",
         "https://access.redhat.com/errata/RHSA-2026:115235",
         "https://access.redhat.com/errata/RHSA-2026:115236",
+        "https://access.redhat.com/errata/RHSA-2026:118091",
+        "https://access.redhat.com/errata/RHSA-2026:118095",
+        "https://access.redhat.com/errata/RHSA-2026:118097",
+        "https://access.redhat.com/errata/RHSA-2026:118098",
+        "https://access.redhat.com/errata/RHSA-2026:118099",
+        "https://access.redhat.com/errata/RHSA-2026:118100",
         "https://access.redhat.com/errata/RHSA-2026:73642",
         "https://access.redhat.com/errata/RHSA-2026:74569",
         "https://access.redhat.com/errata/RHSA-2026:89830",
@@ -954,7 +973,7 @@
       "Description": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
       "Fingerprint": "sha256:077a2405c9e45ed5a27551d2fc1b8714d84062a1a879f07639fabe1ab1db66ce",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-12-17T20:18:43.383Z",
+      "LastModifiedDate": "2026-12-18T05:19:38.77Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -1008,6 +1027,12 @@
         "https://access.redhat.com/errata/RHSA-2026:115171",
         "https://access.redhat.com/errata/RHSA-2026:115177",
         "https://access.redhat.com/errata/RHSA-2026:115178",
+        "https://access.redhat.com/errata/RHSA-2026:118091",
+        "https://access.redhat.com/errata/RHSA-2026:118095",
+        "https://access.redhat.com/errata/RHSA-2026:118097",
+        "https://access.redhat.com/errata/RHSA-2026:118098",
+        "https://access.redhat.com/errata/RHSA-2026:118099",
+        "https://access.redhat.com/errata/RHSA-2026:118100",
         "https://access.redhat.com/errata/RHSA-2026:58503",
         "https://access.redhat.com/errata/RHSA-2026:67275",
         "https://access.redhat.com/errata/RHSA-2026:89830",
@@ -1205,7 +1230,7 @@
         "https://github.com/openssl/openssl/pull/33729%20%284.0%2C%203.5%20branch%29",
         "https://issues.redhat.com/browse/RHEL-289840",
         "https://linux.oracle.com/cve/CVE-2026-95690.html",
-        "https://linux.oracle.com/errata/ELSA-2026-111468.html",
+        "https://linux.oracle.com/errata/ELSA-2026-500743.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-95690",
         "https://www.cve.org/CVERecord?id=CVE-2026-95690"
       ],
@@ -1276,9 +1301,9 @@
   "summary": {
     "findings": 20,
     "fixable": 0,
-    "image_id": "sha256:fb625c28c8bb3a6e30b3b5e42ac2a8396afc7db9fc8af9f0c5cad058f0c4f2cd",
-    "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:ddd457927ea7a1fe97e6505654c4ac4fffd841b968995a006f5aafc79a0ff268",
-    "scanned_at": "2026-12-18T06:46:12.767735+00:00",
+    "image_id": "sha256:9edb11db04484fe9438aa84ea8961d12084c1edf9ba8d23dda71d4e6b334cc98",
+    "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:20a76b0a280d0d1d41bc3a38d262698f5111821faf35d97e23c0ec01229e7870",
+    "scanned_at": "2026-12-19T08:08:46.657075+00:00",
     "scope": {
       "runtime": {
         "findings": 0,
@@ -1300,8 +1325,8 @@
           "CRITICAL": 0,
           "HIGH": 0,
           "LOW": 9,
-          "MEDIUM": 9,
-          "UNKNOWN": 2
+          "MEDIUM": 11,
+          "UNKNOWN": 0
         }
       }
     },
@@ -1309,8 +1334,8 @@
       "CRITICAL": 0,
       "HIGH": 0,
       "LOW": 9,
-      "MEDIUM": 9,
-      "UNKNOWN": 2
+      "MEDIUM": 11,
+      "UNKNOWN": 0
     },
     "unique_cves": 20,
     "upstream_commit": "96cfd2faeeb6f0c98a79b5d2c5f1dc94fdff3806"

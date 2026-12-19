@@ -5,29 +5,29 @@ Unofficial automated builds of the original [Telegram MTProxy](https://github.co
 <!-- BEGIN GENERATED STATUS -->
 
 [![build](https://github.com/zhurkin/mtproxy-oci/actions/workflows/mtproxy.yml/badge.svg?branch=main)](https://github.com/zhurkin/mtproxy-oci/actions/workflows/mtproxy.yml)
-[![release](https://img.shields.io/badge/release-2026.12.17--34a-blue)](https://github.com/zhurkin/mtproxy-oci/releases/tag/2026.12.17-34a)
+[![release](https://img.shields.io/badge/release-2026.12.19--44a-blue)](https://github.com/zhurkin/mtproxy-oci/releases/tag/2026.12.19-44a)
 [![runtime](https://img.shields.io/badge/runtime-distroless-blue)](docs/build.md)
-[![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-blue)](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.17-34a/sbom.cdx.json)
+[![SBOM](https://img.shields.io/badge/SBOM-CycloneDX-blue)](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.19-44a/sbom.cdx.json)
 
 ## Current release
 
-**[2026.12.17-34a](https://github.com/zhurkin/mtproxy-oci/releases/tag/2026.12.17-34a)** | `linux/amd64` | static glibc | non-root
+**[2026.12.19-44a](https://github.com/zhurkin/mtproxy-oci/releases/tag/2026.12.19-44a)** | `linux/amd64` | static glibc | non-root
 
 ```bash
-docker pull docker.io/zhurkinvs/mtproxy:2026.12.17-34a
+docker pull docker.io/zhurkinvs/mtproxy:2026.12.19-44a
 ```
 
-[Docker Hub](https://hub.docker.com/r/zhurkinvs/mtproxy/tags?name=2026.12.17-34a) · [Linux amd64 binary](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.17-34a/mtproto-proxy-linux-amd64) · [Application source](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.17-34a/mtproxy-source.tar.gz) · [Dependency sources](docs/sources.md) · [Source lock](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.17-34a/sources.lock) · [SHA256SUMS](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.17-34a/SHA256SUMS)
+[Docker Hub](https://hub.docker.com/r/zhurkinvs/mtproxy/tags?name=2026.12.19-44a) · [Linux amd64 binary](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.19-44a/mtproto-proxy-linux-amd64) · [Application source](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.19-44a/mtproxy-source.tar.gz) · [Dependency sources](docs/sources.md) · [Source lock](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.19-44a/sources.lock) · [SHA256SUMS](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.19-44a/SHA256SUMS)
 
 ## Security overview
 
 | Critical | High | Medium | Low | Unknown | Fixable |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 | 0 | 9 | 9 | 2 | 0 |
+| 0 | 0 | 11 | 9 | 0 | 0 |
 
-**20 unique CVEs** · 6 runtime packages · 5 linked archive owners · Last scan: `2026-12-18 UTC`
+**20 unique CVEs** · 6 runtime packages · 5 linked archive owners · Last scan: `2026-12-19 UTC`
 
-[CycloneDX SBOM](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.17-34a/sbom.cdx.json) · [Current CVE report](security/cve.json) · [Detailed build report](docs/build.md)
+[CycloneDX SBOM](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.19-44a/sbom.cdx.json) · [Current CVE report](security/cve.json) · [Detailed build report](docs/build.md)
 
 Package-level findings are report-only; they do not establish exploitability.
 
