@@ -1,6 +1,65 @@
 {
   "findings": [
     {
+      "CVSS": {
+        "redhat": {
+          "V3Score": 7.4,
+          "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      },
+      "CweIDs": [
+        "CWE-122"
+      ],
+      "DataSource": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
+      "Fingerprint": "sha256:40195c878d8b7fdf024cefcc4b37ce2beeda1e0dee2fa59f187e57ebc2ba97ed",
+      "InstalledVersion": "2.41-12+deb13u6",
+      "LastModifiedDate": "2026-12-18T23:22:45.91Z",
+      "PkgID": "libc6-dev@2.41-12+deb13u6",
+      "PkgIdentifier": {
+        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
+        "UID": "3e82890c92e54ee2"
+      },
+      "PkgName": "libc6-dev",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146838",
+      "PublishedDate": "2026-12-08T23:18:29.59Z",
+      "References": [
+        "https://access.redhat.com/errata/RHSA-2026:115930",
+        "https://access.redhat.com/errata/RHSA-2026:116484",
+        "https://access.redhat.com/security/cve/CVE-2026-146838",
+        "https://bugzilla.redhat.com/2594346",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2594346",
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-146838",
+        "https://errata.almalinux.org/9/ALSA-2026-115930.html",
+        "https://errata.rockylinux.org/RLSA-2026:116484",
+        "https://linux.oracle.com/cve/CVE-2026-146838.html",
+        "https://linux.oracle.com/errata/ELSA-2026-116484.html",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-146838",
+        "https://sourceware.org/bugzilla/show_bug.cgi?id=35092",
+        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036",
+        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036;hb=HEAD",
+        "https://www.cve.org/CVERecord?id=CVE-2026-146838"
+      ],
+      "Severity": "HIGH",
+      "Status": "affected",
+      "Title": "glibc: glibc: Arbitrary code execution via buffer overflow in character conversion routines",
+      "VendorSeverity": {
+        "alma": 3,
+        "oracle-oval": 3,
+        "redhat": 3,
+        "rocky": 3,
+        "ubuntu": 2
+      },
+      "VulnerabilityID": "CVE-2026-146838",
+      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
+      "scope": "static"
+    },
+    {
       "CweIDs": [
         "CWE-415"
       ],
@@ -71,46 +130,6 @@
         "ubuntu": 2
       },
       "VulnerabilityID": "CVE-2026-146837",
-      "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
-      "scope": "static"
-    },
-    {
-      "CweIDs": [
-        "CWE-122"
-      ],
-      "DataSource": {
-        "ID": "debian",
-        "Name": "Debian Security Tracker",
-        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
-      },
-      "Description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-      "Fingerprint": "sha256:40195c878d8b7fdf024cefcc4b37ce2beeda1e0dee2fa59f187e57ebc2ba97ed",
-      "InstalledVersion": "2.41-12+deb13u6",
-      "LastModifiedDate": "2026-12-18T23:22:45.91Z",
-      "PkgID": "libc6-dev@2.41-12+deb13u6",
-      "PkgIdentifier": {
-        "PURL": "pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13.8",
-        "UID": "3e82890c92e54ee2"
-      },
-      "PkgName": "libc6-dev",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-146838",
-      "PublishedDate": "2026-12-08T23:18:29.59Z",
-      "References": [
-        "https://linux.oracle.com/cve/CVE-2026-146838.html",
-        "https://linux.oracle.com/errata/ELSA-2026-116484.html",
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=35092",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036",
-        "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036;hb=HEAD",
-        "https://www.cve.org/CVERecord?id=CVE-2026-146838"
-      ],
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "Title": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due t ...",
-      "VendorSeverity": {
-        "oracle-oval": 3,
-        "ubuntu": 2
-      },
-      "VulnerabilityID": "CVE-2026-146838",
       "component_ref": "static:pkg:deb/debian/libc6-dev@2.41-12%2Bdeb13u6?arch=amd64&distro=debian-13",
       "scope": "static"
     },
@@ -568,7 +587,7 @@
       "Description": "A flaw was found in GCC. When an application calls the erase_if function on a binary heap priority queue in libstdc++, the library reallocates storage but fails to update its internal entry pointer. An attacker capable of triggering this operation can exploit this use-after-free condition, leading to a Denial of Service (DoS) via an application crash or potential memory corruption.",
       "Fingerprint": "sha256:fde889d28726973c8be43f23ff552e462f8d72d101073bbfa696b567fb3dcd9b",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-12-18T05:19:17.087Z",
+      "LastModifiedDate": "2026-12-22T06:19:34.62Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -633,6 +652,7 @@
         "https://access.redhat.com/errata/RHSA-2026:118098",
         "https://access.redhat.com/errata/RHSA-2026:118099",
         "https://access.redhat.com/errata/RHSA-2026:118100",
+        "https://access.redhat.com/errata/RHSA-2026:120668",
         "https://access.redhat.com/errata/RHSA-2026:73642",
         "https://access.redhat.com/errata/RHSA-2026:74569",
         "https://access.redhat.com/errata/RHSA-2026:89830",
@@ -651,13 +671,11 @@
         "https://access.redhat.com/security/cve/CVE-2026-102010",
         "https://bugzilla.redhat.com/2478395",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478395",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2537811",
         "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102010",
-        "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95619",
         "https://errata.almalinux.org/9/ALSA-2026-98483.html",
-        "https://errata.rockylinux.org/RLSA-2026:98475",
+        "https://errata.rockylinux.org/RLSA-2026:98580",
         "https://linux.oracle.com/cve/CVE-2026-102010.html",
         "https://linux.oracle.com/errata/ELSA-2026-98580.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-102010",
@@ -729,13 +747,15 @@
         "https://bugzilla.redhat.com/2563044",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
+        "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
         "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-        "https://errata.rockylinux.org/RLSA-2026:98524",
+        "https://errata.rockylinux.org/RLSA-2026:98648",
         "https://linux.oracle.com/cve/CVE-2026-114690.html",
         "https://linux.oracle.com/errata/ELSA-2026-99632.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-114690",
@@ -806,13 +826,15 @@
         "https://bugzilla.redhat.com/2563044",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
+        "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
         "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-        "https://errata.rockylinux.org/RLSA-2026:98524",
+        "https://errata.rockylinux.org/RLSA-2026:98648",
         "https://linux.oracle.com/cve/CVE-2026-114691.html",
         "https://linux.oracle.com/errata/ELSA-2026-99632.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-114691",
@@ -886,7 +908,7 @@
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
         "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-        "https://errata.rockylinux.org/RLSA-2026:98534",
+        "https://errata.rockylinux.org/RLSA-2026:98648",
         "https://gcc.gnu.org/cgit/gcc/commit/?id=5d419c69ce2e6b86d7da75f18736904885674219",
         "https://linux.oracle.com/cve/CVE-2026-115455.html",
         "https://linux.oracle.com/errata/ELSA-2026-99632.html",
@@ -973,7 +995,7 @@
       "Description": "A flaw was found in libstdc++. An integer overflow can occur when processing large inputs to the aligned operator new in the C++ library. This vulnerability could lead to an undersized memory allocation, potentially causing memory corruption or application instability.",
       "Fingerprint": "sha256:077a2405c9e45ed5a27551d2fc1b8714d84062a1a879f07639fabe1ab1db66ce",
       "InstalledVersion": "14.2.0-19",
-      "LastModifiedDate": "2026-12-18T05:19:38.77Z",
+      "LastModifiedDate": "2026-12-22T06:19:42.917Z",
       "PkgID": "libgcc-14-dev@14.2.0-19",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libgcc-14-dev@14.2.0-19?arch=amd64&distro=debian-13.8",
@@ -1033,6 +1055,7 @@
         "https://access.redhat.com/errata/RHSA-2026:118098",
         "https://access.redhat.com/errata/RHSA-2026:118099",
         "https://access.redhat.com/errata/RHSA-2026:118100",
+        "https://access.redhat.com/errata/RHSA-2026:120668",
         "https://access.redhat.com/errata/RHSA-2026:58503",
         "https://access.redhat.com/errata/RHSA-2026:67275",
         "https://access.redhat.com/errata/RHSA-2026:89830",
@@ -1118,14 +1141,16 @@
         "https://bugzilla.redhat.com/2563044",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
         "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
+        "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
         "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-        "https://errata.rockylinux.org/RLSA-2026:98524",
+        "https://errata.rockylinux.org/RLSA-2026:98648",
         "https://linux.oracle.com/cve/CVE-2026-115456.html",
         "https://linux.oracle.com/errata/ELSA-2026-99632.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-115456",
@@ -1169,7 +1194,7 @@
       "Description": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
       "Fingerprint": "sha256:4bb9696c66c71bf3a982109187a93b9dcefb47926f2798c39ca468f7e1cfcac5",
       "InstalledVersion": "3.5.10-1~deb13u1",
-      "LastModifiedDate": "2026-11-20T12:18:25.127Z",
+      "LastModifiedDate": "2026-12-22T14:21:20.227Z",
       "PkgID": "libssl-dev@3.5.10-1~deb13u1",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libssl-dev@3.5.10-1~deb13u1?arch=amd64&distro=debian-13.8",
@@ -1180,6 +1205,7 @@
       "PublishedDate": "2026-11-18T12:17:24.037Z",
       "References": [
         "https://access.redhat.com/errata/RHSA-2026:111466",
+        "https://access.redhat.com/errata/RHSA-2026:111468",
         "https://access.redhat.com/security/cve/CVE-2026-95690",
         "https://bugzilla.redhat.com/2570341",
         "https://bugzilla.redhat.com/2570545",
@@ -1222,16 +1248,20 @@
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
         "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-        "https://errata.rockylinux.org/RLSA-2026:111466",
+        "https://errata.rockylinux.org/RLSA-2026:111468",
         "https://github.com/advisories/GHSA-g3cx-p9rc-jf32",
+        "https://github.com/openssl/openssl/commit/a454220a11d2deafca7acef43f529712a96e73ee",
+        "https://github.com/openssl/openssl/commit/de6eb6beefb24aa4d2b61c75f48466d9de074e02",
+        "https://github.com/openssl/openssl/commit/efa1372d949a1ceb61063aa4cd9fb89caeca1257",
         "https://github.com/openssl/openssl/pull/33620",
         "https://github.com/openssl/openssl/pull/33620%20%28master%2C%204.1%20branch%29",
         "https://github.com/openssl/openssl/pull/33729",
         "https://github.com/openssl/openssl/pull/33729%20%284.0%2C%203.5%20branch%29",
-        "https://issues.redhat.com/browse/RHEL-289840",
+        "https://issues.redhat.com/browse/RHEL-289828",
         "https://linux.oracle.com/cve/CVE-2026-95690.html",
         "https://linux.oracle.com/errata/ELSA-2026-500743.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-95690",
+        "https://openssl-library.org/news/secadv/20261222.txt",
         "https://www.cve.org/CVERecord?id=CVE-2026-95690"
       ],
       "Severity": "MEDIUM",
@@ -1267,7 +1297,7 @@
       "Description": "Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that passes an input length near INT_MAX to\nEVP_EncodeBlock() could suffer a heap buffer overflow, crashing or corrupting\nits own memory, but it must itself supply such a length.\n\nCWE: CWE-190: Integer Overflow or Wraparound\n\nDescription: EVP_EncodeBlock() base64-encodes a buffer of a caller-supplied\nlength into an output buffer that the caller allocates. The caller is expected\nto reserve 4*((len+2)/3)+1 bytes. For input lengths close to INT_MAX, the\narithmetic that computes the encoded length overflows a signed integer, so the\nfunction writes more data than the documented output size. The result is a\nheap buffer overflow in the calling process.\n\nReaching this requires an application to pass an input length near INT_MAX to\nEVP_EncodeBlock(). OpenSSL's TLS, QUIC and CMS implementations never encode\nbuffers of that size, and the command line tools cannot practically be made to\ndo so: the limits on reading a proxy password from a file and on bignum sizes\nprevent it. An application that accepts an attacker-controlled length and\nforwards it to EVP_EncodeBlock() without its own bound check is exposed.\n\nThe severity is Low because no attacker-controlled path to the overflow is\nknown. The caller must already hold a buffer of about two gigabytes before the\ndefect can be reached.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
       "Fingerprint": "sha256:b0ea3cafd0e08f84cf22548db415a87b6a5a3fc0d7e2f4698bd121444ae028b7",
       "InstalledVersion": "3.5.10-1~deb13u1",
-      "LastModifiedDate": "2026-11-25T20:18:31.757Z",
+      "LastModifiedDate": "2026-12-22T15:18:21.473Z",
       "PkgID": "libssl-dev@3.5.10-1~deb13u1",
       "PkgIdentifier": {
         "PURL": "pkg:deb/debian/libssl-dev@3.5.10-1~deb13u1?arch=amd64&distro=debian-13.8",
@@ -1280,9 +1310,12 @@
         "http://www.openwall.com/lists/oss-security/2026/11/24/18",
         "http://www.openwall.com/lists/oss-security/2026/11/25/3",
         "https://access.redhat.com/security/cve/CVE-2026-121481",
+        "https://github.com/openssl/openssl/commit/14ee9c797209474697061f0dc3018660ebac0ce2",
+        "https://github.com/openssl/openssl/commit/8fd92fd0e4a3c35ba9f7de57e25de08c155c82f1",
         "https://github.com/openssl/openssl/pull/33652",
         "https://news.ycombinator.com/item?id=50569226",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-121481",
+        "https://openssl-library.org/news/secadv/20261222.txt",
         "https://www.cve.org/CVERecord?id=CVE-2026-121481"
       ],
       "Severity": "LOW",
@@ -1303,7 +1336,7 @@
     "fixable": 0,
     "image_id": "sha256:9edb11db04484fe9438aa84ea8961d12084c1edf9ba8d23dda71d4e6b334cc98",
     "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:20a76b0a280d0d1d41bc3a38d262698f5111821faf35d97e23c0ec01229e7870",
-    "scanned_at": "2026-12-21T19:13:31.010947+00:00",
+    "scanned_at": "2026-12-22T22:11:12.732864+00:00",
     "scope": {
       "runtime": {
         "findings": 0,
@@ -1323,18 +1356,18 @@
         "packages": 5,
         "severity": {
           "CRITICAL": 0,
-          "HIGH": 0,
+          "HIGH": 1,
           "LOW": 9,
-          "MEDIUM": 11,
+          "MEDIUM": 10,
           "UNKNOWN": 0
         }
       }
     },
     "severity": {
       "CRITICAL": 0,
-      "HIGH": 0,
+      "HIGH": 1,
       "LOW": 9,
-      "MEDIUM": 11,
+      "MEDIUM": 10,
       "UNKNOWN": 0
     },
     "unique_cves": 20,
