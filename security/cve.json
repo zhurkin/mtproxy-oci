@@ -29,14 +29,13 @@
       "PublishedDate": "2026-12-08T23:18:29.59Z",
       "References": [
         "https://access.redhat.com/errata/RHSA-2026:115930",
-        "https://access.redhat.com/errata/RHSA-2026:116484",
         "https://access.redhat.com/security/cve/CVE-2026-146838",
         "https://bugzilla.redhat.com/2594346",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2594346",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-146838",
         "https://errata.almalinux.org/9/ALSA-2026-115930.html",
-        "https://errata.rockylinux.org/RLSA-2026:116484",
+        "https://errata.rockylinux.org/RLSA-2026:115930",
         "https://linux.oracle.com/cve/CVE-2026-146838.html",
         "https://linux.oracle.com/errata/ELSA-2026-116484.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-146838",
@@ -671,11 +670,13 @@
         "https://access.redhat.com/security/cve/CVE-2026-102010",
         "https://bugzilla.redhat.com/2478395",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478395",
+        "https://bugzilla.redhat.com/show_bug.cgi?id=2537811",
         "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102010",
+        "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95619",
         "https://errata.almalinux.org/9/ALSA-2026-98483.html",
-        "https://errata.rockylinux.org/RLSA-2026:98580",
+        "https://errata.rockylinux.org/RLSA-2026:98475",
         "https://linux.oracle.com/cve/CVE-2026-102010.html",
         "https://linux.oracle.com/errata/ELSA-2026-98580.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-102010",
@@ -747,15 +748,13 @@
         "https://bugzilla.redhat.com/2563044",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
-        "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
         "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-        "https://errata.rockylinux.org/RLSA-2026:98648",
+        "https://errata.rockylinux.org/RLSA-2026:98524",
         "https://linux.oracle.com/cve/CVE-2026-114690.html",
         "https://linux.oracle.com/errata/ELSA-2026-99632.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-114690",
@@ -826,15 +825,13 @@
         "https://bugzilla.redhat.com/2563044",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
-        "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
         "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-        "https://errata.rockylinux.org/RLSA-2026:98648",
+        "https://errata.rockylinux.org/RLSA-2026:98524",
         "https://linux.oracle.com/cve/CVE-2026-114691.html",
         "https://linux.oracle.com/errata/ELSA-2026-99632.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-114691",
@@ -908,7 +905,7 @@
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
         "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-        "https://errata.rockylinux.org/RLSA-2026:98648",
+        "https://errata.rockylinux.org/RLSA-2026:98534",
         "https://gcc.gnu.org/cgit/gcc/commit/?id=5d419c69ce2e6b86d7da75f18736904885674219",
         "https://linux.oracle.com/cve/CVE-2026-115455.html",
         "https://linux.oracle.com/errata/ELSA-2026-99632.html",
@@ -1141,16 +1138,14 @@
         "https://bugzilla.redhat.com/2563044",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478508",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2478652",
-        "https://bugzilla.redhat.com/show_bug.cgi?id=2562933",
         "https://bugzilla.redhat.com/show_bug.cgi?id=2563044",
         "https://cert-portal.siemens.com/productcert/html/ssa-457936.html",
         "https://creativecommons.org/licenses/by/4.0/",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114690",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-114691",
-        "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115455",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115456",
         "https://errata.almalinux.org/9/ALSA-2026-98534.html",
-        "https://errata.rockylinux.org/RLSA-2026:98648",
+        "https://errata.rockylinux.org/RLSA-2026:98524",
         "https://linux.oracle.com/cve/CVE-2026-115456.html",
         "https://linux.oracle.com/errata/ELSA-2026-99632.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-115456",
@@ -1205,7 +1200,6 @@
       "PublishedDate": "2026-11-18T12:17:24.037Z",
       "References": [
         "https://access.redhat.com/errata/RHSA-2026:111466",
-        "https://access.redhat.com/errata/RHSA-2026:111468",
         "https://access.redhat.com/security/cve/CVE-2026-95690",
         "https://bugzilla.redhat.com/2570341",
         "https://bugzilla.redhat.com/2570545",
@@ -1248,7 +1242,7 @@
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95691",
         "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-95692",
         "https://errata.almalinux.org/9/ALSA-2026-111466.html",
-        "https://errata.rockylinux.org/RLSA-2026:111468",
+        "https://errata.rockylinux.org/RLSA-2026:111466",
         "https://github.com/advisories/GHSA-g3cx-p9rc-jf32",
         "https://github.com/openssl/openssl/commit/a454220a11d2deafca7acef43f529712a96e73ee",
         "https://github.com/openssl/openssl/commit/de6eb6beefb24aa4d2b61c75f48466d9de074e02",
@@ -1257,9 +1251,9 @@
         "https://github.com/openssl/openssl/pull/33620%20%28master%2C%204.1%20branch%29",
         "https://github.com/openssl/openssl/pull/33729",
         "https://github.com/openssl/openssl/pull/33729%20%284.0%2C%203.5%20branch%29",
-        "https://issues.redhat.com/browse/RHEL-289828",
+        "https://issues.redhat.com/browse/RHEL-289840",
         "https://linux.oracle.com/cve/CVE-2026-95690.html",
-        "https://linux.oracle.com/errata/ELSA-2026-500743.html",
+        "https://linux.oracle.com/errata/ELSA-2026-500758.html",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-95690",
         "https://openssl-library.org/news/secadv/20261222.txt",
         "https://www.cve.org/CVERecord?id=CVE-2026-95690"
@@ -1328,15 +1322,49 @@
       "VulnerabilityID": "CVE-2026-121481",
       "component_ref": "static:pkg:deb/debian/libssl-dev@3.5.10-1~deb13u1?arch=amd64&distro=debian-13",
       "scope": "static"
+    },
+    {
+      "CweIDs": [
+        "CWE-407"
+      ],
+      "DataSource": {
+        "ID": "debian",
+        "Name": "Debian Security Tracker",
+        "URL": "https://salsa.debian.org/security-tracker-team/security-tracker"
+      },
+      "Description": "Issue summary: Verifying a certificate chain whose leaf carries an invalid\nRFC 3779 IPAddrBlocks extension, one that lists the same address family many\ntimes, may cause X.509 path validation to perform a disproportionately large\namount of work if the application's verify callback accepts verification\nerrors.\n\nImpact summary: An application whose verify callback accepts all\nverification errors, a configuration that is not recommended for production\nuse, can be made to spend up to about a minute of CPU time verifying one\ncertificate chain of under 100 KiB, causing Denial of Service. The chain is\nrejected in the end.\n\nCWE: CWE-407: Inefficient Algorithmic Complexity\n\nDescription: RFC 3779 requires an IPAddrBlocks extension to be in canonical\nform, and X509_verify_cert() reports a certificate whose extension is not as\nX509_V_ERR_INVALID_EXTENSION. If the verify callback accepts that error, path\nvalidation goes on to check the invalid extension against each issuer anyway.\nA leaf that repeats an address family D times makes each of those checks D\ntimes as expensive, and if the callback also accepts every\nX509_V_ERR_UNNESTED_RESOURCE error, the cost grows with the number of issuers.\n\nReaching this requires a certificate carrying such an invalid extension that\nis either signed by a trusted CA, or presented in an untrusted chain that the\ncallback also accepts. The latter in practice means a callback that returns 1\nfor all errors and leaves the decision until after verification, as shown in\nSSL_CTX_set_verify(3). This configuration is not recommended for production\nuse: X509_verify_cert(3) describes a callback that waives every error as\nalmost always wrong outside of diagnostics. In TLS the cost is bounded by the\ncertificate list size limit and the verify depth; about a minute assumes the\ndefault depth of 100. No memory is corrupted or disclosed, and the chain is\nrejected.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+      "Fingerprint": "sha256:77b220ce44c719d0d0952db409d3398148ed7fbf97076b89e9f9fe2e89604c45",
+      "InstalledVersion": "3.5.10-1~deb13u1",
+      "LastModifiedDate": "2026-12-22T19:18:08.647Z",
+      "PkgID": "libssl-dev@3.5.10-1~deb13u1",
+      "PkgIdentifier": {
+        "PURL": "pkg:deb/debian/libssl-dev@3.5.10-1~deb13u1?arch=amd64&distro=debian-13.8",
+        "UID": "d41e3ce71de7797f"
+      },
+      "PkgName": "libssl-dev",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120664",
+      "PublishedDate": "2026-12-22T14:19:24.79Z",
+      "References": [
+        "https://github.com/openssl/openssl/commit/7b8b76968ed09e0d9b9e4a920f269c4b639953f9",
+        "https://github.com/openssl/openssl/commit/93d9177064d51eeb03916a4ad21b7d701682d531",
+        "https://github.com/openssl/openssl/commit/a1e718ca936e8020b1d1cbaab006c6f30d1b6ae0",
+        "https://openssl-library.org/news/secadv/20261222.txt"
+      ],
+      "Severity": "UNKNOWN",
+      "Status": "fix_deferred",
+      "Title": "Issue summary: Verifying a certificate chain whose leaf carries an inv ...",
+      "VulnerabilityID": "CVE-2026-120664",
+      "component_ref": "static:pkg:deb/debian/libssl-dev@3.5.10-1~deb13u1?arch=amd64&distro=debian-13",
+      "scope": "static"
     }
   ],
   "schema_version": 1,
   "summary": {
-    "findings": 20,
+    "findings": 21,
     "fixable": 0,
     "image_id": "sha256:9edb11db04484fe9438aa84ea8961d12084c1edf9ba8d23dda71d4e6b334cc98",
     "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:20a76b0a280d0d1d41bc3a38d262698f5111821faf35d97e23c0ec01229e7870",
-    "scanned_at": "2026-12-22T22:11:12.732864+00:00",
+    "scanned_at": "2026-12-23T23:15:00.927933+00:00",
     "scope": {
       "runtime": {
         "findings": 0,
@@ -1351,7 +1379,7 @@
         }
       },
       "static": {
-        "findings": 20,
+        "findings": 21,
         "fixable": 0,
         "packages": 5,
         "severity": {
@@ -1359,7 +1387,7 @@
           "HIGH": 1,
           "LOW": 9,
           "MEDIUM": 10,
-          "UNKNOWN": 0
+          "UNKNOWN": 1
         }
       }
     },
@@ -1368,9 +1396,9 @@
       "HIGH": 1,
       "LOW": 9,
       "MEDIUM": 10,
-      "UNKNOWN": 0
+      "UNKNOWN": 1
     },
-    "unique_cves": 20,
+    "unique_cves": 21,
     "upstream_commit": "96cfd2faeeb6f0c98a79b5d2c5f1dc94fdff3806"
   }
 }
