@@ -59,14 +59,14 @@ docker pull docker.io/zhurkinvs/mtproxy@sha256:20a76b0a280d0d1d41bc3a38d262698f5
 
 ## Security overview
 
-Last scan (UTC): `2026-12-23T23:15:00.927933+00:00`. Unique CVEs: **21**. Package findings: **21**.
+Last scan (UTC): `2026-12-24T23:36:56.231781+00:00`. Unique CVEs: **21**. Package findings: **21**.
 
 Configured scanner: `ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36`.
 
 | Scope | Packages | Critical | High | Medium | Low | Unknown | Fixable |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Runtime | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Linked archive owners | 5 | 0 | 1 | 10 | 9 | 1 | 0 |
+| Linked archive owners | 5 | 0 | 1 | 11 | 9 | 0 | 0 |
 
 [Release SBOM](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.19-44a/sbom.cdx.json) · [Release CVE report](https://github.com/zhurkin/mtproxy-oci/releases/download/2026.12.19-44a/cve.json) · [Current CVE report](../security/cve.json) · [Summary](../security/summary.json)
 
