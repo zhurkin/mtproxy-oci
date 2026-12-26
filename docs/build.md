@@ -59,7 +59,7 @@ docker pull docker.io/zhurkinvs/mtproxy@sha256:20a76b0a280d0d1d41bc3a38d262698f5
 
 ## Security overview
 
-Last scan (UTC): `2026-12-24T23:36:56.231781+00:00`. Unique CVEs: **21**. Package findings: **21**.
+Last scan (UTC): `2026-12-26T01:21:01.955436+00:00`. Unique CVEs: **21**. Package findings: **21**.
 
 Configured scanner: `ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36`.
 
