@@ -3,7 +3,7 @@
   "fixable": 0,
   "image_id": "sha256:9edb11db04484fe9438aa84ea8961d12084c1edf9ba8d23dda71d4e6b334cc98",
   "image_ref": "docker.io/zhurkinvs/mtproxy@sha256:20a76b0a280d0d1d41bc3a38d262698f5111821faf35d97e23c0ec01229e7870",
-  "scanned_at": "2026-12-28T11:53:25.008528+00:00",
+  "scanned_at": "2026-12-29T13:43:33.144601+00:00",
   "scope": {
     "runtime": {
       "findings": 0,
@@ -24,8 +24,8 @@
       "severity": {
         "CRITICAL": 0,
         "HIGH": 1,
-        "LOW": 9,
-        "MEDIUM": 11,
+        "LOW": 10,
+        "MEDIUM": 10,
         "UNKNOWN": 0
       }
     }
@@ -33,8 +33,8 @@
   "severity": {
     "CRITICAL": 0,
     "HIGH": 1,
-    "LOW": 9,
-    "MEDIUM": 11,
+    "LOW": 10,
+    "MEDIUM": 10,
     "UNKNOWN": 0
   },
   "unique_cves": 21,
